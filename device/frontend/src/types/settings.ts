@@ -118,6 +118,26 @@ export interface Settings {
     opacity_percent: number;
     burn_in: boolean;
   };
+  race: {
+    /** Draws the pilot and the clock into the picture, streams and recordings included */
+    overlay: boolean;
+    show_pilot: boolean;
+    show_clock: boolean;
+    show_laps: boolean;
+    /** Text height, percent of the picture's height */
+    text_percent: number;
+    pilot: string;
+    rotorhazard: {
+      enabled: boolean;
+      address: string;
+      /** From 1 */
+      seat: number;
+      use_heat_pilot: boolean;
+    };
+    replay_seconds: number;
+    /** Other boxes, `host` or `host:port` */
+    multiview: string[];
+  };
   advanced: {
     verbose_logs: boolean;
     terminal: boolean;

@@ -251,11 +251,25 @@ impl GstPlayer {
             return;
         };
         let target = (|| {
+            let flash = self.overlay.flashing();
             // Already in the picture: drawing it again would double it
-            if self.overlay.burned() {
+            if flash.is_none() && self.overlay.burned() {
                 return None;
             }
-            let (logo, overlay_cfg) = self.overlay.active()?;
+            let (logo, overlay_cfg) = match flash {
+                // Big enough to scan from across the room
+                Some(picture) => (
+                    picture,
+                    crate::settings::OverlaySettings {
+                        enabled: true,
+                        x_percent: 97.0,
+                        y_percent: 92.0,
+                        size_percent: 24.0,
+                        opacity_percent: 100,
+                    },
+                ),
+                None => self.overlay.active()?,
+            };
             let screen = display.current()?;
             let caps = running.as_ref()?.sink.static_pad("sink")?.current_caps()?;
             let s = caps.structure(0)?;

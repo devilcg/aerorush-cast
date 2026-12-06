@@ -15,29 +15,29 @@ use super::h265::{self, ParamSets};
 
 /// After a picture a decoder can start from went in, this long without a
 /// picture out means the converter doesn't work here
-const FIRST_PICTURE: Duration = Duration::from_secs(4);
+pub(crate) const FIRST_PICTURE: Duration = Duration::from_secs(4);
 /// Pictures stopped coming out this long after they had been: hung
-const STALLED: Duration = Duration::from_secs(3);
+pub(crate) const STALLED: Duration = Duration::from_secs(3);
 /// What comes out goes to every output, the browser included, so it's
 /// sized like a typical goggles stream
-const BITRATE_KBPS: u32 = 8000;
-const KEYFRAME_FRAMES: u32 = 30;
+pub(crate) const BITRATE_KBPS: u32 = 8000;
+pub(crate) const KEYFRAME_FRAMES: u32 = 30;
 /// The Pi 4's H.264 encoder can't keep up with 1080p60 (it tops out near
 /// 50 with GStreamer, and won't start at 60 in ffmpeg), so a 60 stream
 /// comes out at 30: steady, rather than dropping whichever pictures it's
 /// late for
-const MAX_FPS: u32 = 30;
+pub(crate) const MAX_FPS: u32 = 30;
 /// After the converter failed to start, before trying again
-const RETRY: Duration = Duration::from_secs(5);
+pub(crate) const RETRY: Duration = Duration::from_secs(5);
 /// Stopping ffmpeg gently, a step at a time: its input closed (it finishes
 /// and exits), then SIGTERM, then SIGKILL. Killed outright while it was
 /// starting the encoder, it took the Pi's codec driver down with it
 /// (kernel oops in `bcm2835_codec_start_streaming`), until a reboot
-const STOP_AFTER_INPUT: Duration = Duration::from_secs(2);
-const STOP_AFTER_TERM: Duration = Duration::from_secs(1);
-const STOP_AFTER_KILL: Duration = Duration::from_secs(1);
+pub(crate) const STOP_AFTER_INPUT: Duration = Duration::from_secs(2);
+pub(crate) const STOP_AFTER_TERM: Duration = Duration::from_secs(1);
+pub(crate) const STOP_AFTER_KILL: Duration = Duration::from_secs(1);
 /// From one ffmpeg gone to the next starting, for the same reason
-const RESTART_PAUSE: Duration = Duration::from_secs(1);
+pub(crate) const RESTART_PAUSE: Duration = Duration::from_secs(1);
 /// While the last ffmpeg is still going, or just went
 const STARTING: &str = "Starting the H.265 conversion";
 /// What ffmpeg says when the hardware decoder turned the stream down and
@@ -102,8 +102,8 @@ pub enum Converter {
 /// `in_decoder`: pictures stay in the hardware decoder's memory until
 /// they're picked; without it, every one is copied out first, which a
 /// stream the hardware turns down (decoded by ffmpeg itself) needs
-fn ffmpeg_args(in_decoder: bool) -> Vec<String> {
-    let (output_format, filters) = if in_decoder {
+fn ffmpeg_args(in_decoder: bool, text: Option<&str>) -> Vec<String> {
+    let (output_format, mut filters) = if in_decoder {
         (
             &["-hwaccel_output_format", "drm_prime"][..],
             format!("fps={MAX_FPS},hwdownload,format=yuv420p"),
@@ -111,6 +111,11 @@ fn ffmpeg_args(in_decoder: bool) -> Vec<String> {
     } else {
         (&[][..], format!("fps={MAX_FPS},format=yuv420p"))
     };
+    // The pilot and the clock, drawn on the way through
+    if let Some(text) = text {
+        filters.push(',');
+        filters.push_str(text);
+    }
     let before_input = [
         "-hide_banner",
         "-loglevel",
@@ -174,6 +179,9 @@ struct Running {
     /// To the thread writing into ffmpeg
     input: SyncSender<Vec<u8>>,
     converter: Converter,
+    /// `race::burn_generation()` when started: the text drawn in changed
+    /// shape since if it differs
+    text_generation: u64,
     /// When a picture a decoder can start from went in
     irap_at: Option<Instant>,
     /// Chunks dropped because ffmpeg wasn't taking them, since last logged
@@ -221,6 +229,12 @@ impl Transcoder {
     /// Errors are for the status, not fatal
     pub fn push(&self, data: &[u8], params: &ParamSets) -> Result<(), String> {
         let mut running = self.running.lock().unwrap();
+        if let Some(r) = running.as_ref()
+            && r.text_generation != crate::race::burn_generation()
+        {
+            println!("[hevc] the text drawn in changed, starting again");
+            self.retire(running.take());
+        }
         if let Some(r) = running.as_mut()
             && let Some(reason) = self.failed(r)
         {
@@ -341,9 +355,14 @@ impl Transcoder {
 
     fn start(&self, params: &ParamSets) -> Result<Running, String> {
         self.last_out.store(0, Ordering::Relaxed);
+        let text_generation = crate::race::burn_generation();
+        let text = crate::race::get().and_then(|race| race.filters());
         let mut command = Command::new("ffmpeg");
         command
-            .args(ffmpeg_args(*self.in_decoder.lock().unwrap()))
+            .args(ffmpeg_args(
+                *self.in_decoder.lock().unwrap(),
+                text.as_deref(),
+            ))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
@@ -410,6 +429,7 @@ impl Transcoder {
             hardware_refused,
             input,
             converter: Converter::Hardware,
+            text_generation,
             irap_at: None,
             dropped: 0,
             dropped_logged: None,
@@ -455,7 +475,7 @@ fn stop_gently(r: Running) {
 }
 
 /// Whether the process has exited, waiting up to `limit` for it
-fn exited_within(child: &mut Child, limit: Duration) -> bool {
+pub(crate) fn exited_within(child: &mut Child, limit: Duration) -> bool {
     let until = Instant::now() + limit;
     loop {
         if matches!(child.try_wait(), Ok(Some(_))) {
@@ -469,7 +489,7 @@ fn exited_within(child: &mut Child, limit: Duration) -> bool {
 }
 
 /// The pictures ffmpeg writes, each handed over with the goggles' framing
-fn read_pictures(mut stdout: ChildStdout, on_picture: &OnPicture, last_out: &AtomicU64) {
+pub(crate) fn read_pictures(mut stdout: ChildStdout, on_picture: &OnPicture, last_out: &AtomicU64) {
     let mut buf = Vec::new();
     let mut chunk = vec![0u8; 256 * 1024];
     loop {
@@ -525,7 +545,7 @@ fn pictures(buf: &[u8]) -> Vec<&[u8]> {
 /// ffmpeg's messages, e.g. a picture whose reference never came. A damaged
 /// stream can bring many a second; only a few go to the log. Notes when
 /// one says the hardware decoder turned the stream down
-fn log_errors(stderr: ChildStderr, hardware_refused: &AtomicBool) {
+pub(crate) fn log_errors(stderr: ChildStderr, hardware_refused: &AtomicBool) {
     let mut window = Instant::now();
     let (mut logged, mut skipped) = (0u32, 0u32);
     for line in BufReader::new(stderr).lines().map_while(Result::ok) {

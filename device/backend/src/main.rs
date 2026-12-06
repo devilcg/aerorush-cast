@@ -2,6 +2,7 @@ mod cli;
 mod input;
 mod net;
 mod output;
+mod race;
 mod settings;
 mod system;
 mod web;
@@ -106,7 +107,41 @@ fn run() -> anyhow::Result<()> {
         recorder: Arc::clone(&recorder),
     });
 
-    let fanout = Arc::new(Fanout {
+    let race = race::Race::start(&cfg.race);
+    let replay = race::replay::Replay::new(cfg.race.replay_seconds);
+    let downloads = race::downloads::Downloads::new();
+    {
+        let race = Arc::clone(&race);
+        recorder.label_from(Box::new(move || race.pilot()));
+        let downloads = Arc::clone(&downloads);
+        let overlay = Arc::clone(&overlay);
+        recorder.on_finished(Box::new(move |dir, names| {
+            let Some(first) = names.into_iter().next() else {
+                return;
+            };
+            let offer = downloads.offer(dir, first, web_port);
+            if offer.url.is_empty() {
+                return;
+            }
+            println!("[race] {} can be downloaded at {}", offer.name, offer.url);
+            if let Some(qr) = race::downloads::qr_logo(&offer.url, 8) {
+                overlay.flash(qr, race::downloads::SHOWN_FOR);
+            }
+        }));
+    }
+
+    let fanout = Arc::new_cyclic(|me: &std::sync::Weak<Fanout>| Fanout {
+        burner: {
+            let me = me.clone();
+            race::burn::Burner::new(Arc::new(move |au: &[u8]| {
+                if let Some(fanout) = me.upgrade() {
+                    fanout.emit(au);
+                }
+            }))
+        },
+        race: Arc::clone(&race),
+        replay: Arc::clone(&replay),
+        converted: Default::default(),
         state: Arc::clone(&input),
         splash: Arc::clone(&splash),
         decoder,
@@ -162,6 +197,10 @@ fn run() -> anyhow::Result<()> {
         rtmp_input,
         passthrough: Arc::clone(&passthrough),
         overlay: Arc::clone(&overlay),
+        race,
+        replay,
+        downloads,
+        fanout: Arc::clone(&fanout),
     };
 
     web::start(listener, services, web_rx, state_rx, input_rx);

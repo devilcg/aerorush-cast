@@ -13,7 +13,7 @@ pub mod passthrough;
 pub mod rtmp;
 pub mod uvc;
 
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::{Arc, Mutex};
 
 use tokio::sync::mpsc;
@@ -25,6 +25,9 @@ use crate::output::rtsp::RtspServer;
 use crate::output::splash::Splash;
 use crate::output::srt::SrtOutput;
 use crate::output::udp::UdpOutput;
+use crate::race::Race;
+use crate::race::burn::Burner;
+use crate::race::replay::Replay;
 use crate::settings::InputMode;
 
 /// Shared between the sources, the fan-out and the splash screen
@@ -78,6 +81,12 @@ pub struct Fanout {
     pub recorder: Arc<Recorder>,
     pub web_tx: mpsc::UnboundedSender<Vec<u8>>,
     pub metrics: Arc<crate::system::metrics::Metrics>,
+    /// The pilot and the clock, drawn into the picture when switched on
+    pub race: Arc<Race>,
+    pub burner: Arc<Burner>,
+    pub replay: Arc<Replay>,
+    /// The last video came from the H.265 converter, text already in
+    pub converted: AtomicBool,
 }
 
 impl Fanout {
@@ -86,6 +95,57 @@ impl Fanout {
         if source != self.state.mode() {
             return false;
         }
+        self.converted.store(false, Ordering::Relaxed);
+        if self.replay.live(chunk) {
+            self.with_text(source, chunk);
+        }
+        true
+    }
+
+    /// H.264 from the H.265 converter, which drew the text in already
+    pub fn video_converted(&self, source: InputMode, chunk: &[u8]) -> bool {
+        if source != self.state.mode() {
+            return false;
+        }
+        self.converted.store(true, Ordering::Relaxed);
+        if self.burner.active() {
+            self.burner.stop();
+        }
+        if self.replay.live(chunk) {
+            self.emit(chunk);
+        }
+        true
+    }
+
+    /// What the replay shows, the way live video of the same kind goes
+    pub fn replayed(&self, chunk: &[u8]) {
+        if self.converted.load(Ordering::Relaxed) {
+            self.emit(chunk);
+        } else {
+            self.with_text(self.state.mode(), chunk);
+        }
+    }
+
+    /// Through the burner while the text is on and it has pictures
+    fn with_text(&self, source: InputMode, chunk: &[u8]) {
+        // A USB camera's own encoder is busy already
+        let burns = self.race.burning() && source != InputMode::Uvc;
+        if burns {
+            if let Some(filters) = self.race.filters()
+                && self
+                    .burner
+                    .push(chunk, &filters, crate::race::burn_generation())
+            {
+                return;
+            }
+        } else if self.burner.active() {
+            self.burner.stop();
+        }
+        self.emit(chunk);
+    }
+
+    /// To every output
+    pub fn emit(&self, chunk: &[u8]) {
         self.splash.video(chunk, || {
             self.metrics.video(chunk);
             self.decoder.push(chunk);
@@ -96,7 +156,6 @@ impl Fanout {
             self.recorder.push(chunk);
             let _ = self.web_tx.send(chunk.to_vec());
         });
-        true
     }
 
     /// Splash frames go everywhere live video goes, except the recording

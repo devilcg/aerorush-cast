@@ -103,6 +103,61 @@ pub(super) async fn duml_status(State(sv): State<Services>) -> impl IntoResponse
     })
 }
 
+pub(super) async fn duml_capture_status(
+    State(sv): State<Services>,
+) -> Json<crate::input::duml::monitor::CaptureStatus> {
+    Json(sv.monitor.capture_status())
+}
+
+pub(super) async fn duml_capture_start(State(sv): State<Services>) -> StatusCode {
+    sv.monitor.start_capture();
+    StatusCode::NO_CONTENT
+}
+
+#[derive(Deserialize)]
+pub(super) struct CaptureQuery {
+    #[serde(default)]
+    stop: bool,
+}
+
+/// The capture as JSON lines, to analyse on a computer
+pub(super) async fn duml_capture_download(
+    State(sv): State<Services>,
+    axum::extract::Query(q): axum::extract::Query<CaptureQuery>,
+) -> Result<impl IntoResponse, ApiError> {
+    let log = sv
+        .monitor
+        .capture_log(q.stop)
+        .ok_or_else(|| bad("No capture running"))?;
+    Ok((
+        [
+            (axum::http::header::CONTENT_TYPE, "application/x-ndjson"),
+            (
+                axum::http::header::CONTENT_DISPOSITION,
+                "attachment; filename=\"duml-capture.jsonl\"",
+            ),
+        ],
+        log,
+    ))
+}
+
+#[derive(Deserialize)]
+pub(super) struct Mark {
+    label: String,
+}
+
+pub(super) async fn duml_capture_mark(
+    State(sv): State<Services>,
+    Json(m): Json<Mark>,
+) -> Result<StatusCode, ApiError> {
+    let label: String = m.label.chars().take(64).collect();
+    if sv.monitor.mark(&label) {
+        Ok(StatusCode::NO_CONTENT)
+    } else {
+        Err(bad("No capture running"))
+    }
+}
+
 pub(super) async fn duml_clear(State(sv): State<Services>) -> StatusCode {
     sv.monitor.clear();
     StatusCode::NO_CONTENT

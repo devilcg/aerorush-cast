@@ -260,13 +260,13 @@ fn splits_ffmpeg_output_into_pictures() {
 
 #[test]
 fn asks_ffmpeg_for_what_the_outputs_need() {
-    let args = ffmpeg_args(true).join(" ");
+    let args = ffmpeg_args(true, None).join(" ");
     // Hardware both ways, at most 30 a second, joinable at every keyframe
     assert!(args.contains("-hwaccel drm"));
     // Picked before they're copied out of the decoder
     assert!(args.contains("-hwaccel_output_format drm_prime"));
     assert!(args.contains("fps=30,hwdownload"));
-    assert!(!ffmpeg_args(false).join(" ").contains("hwdownload"));
+    assert!(!ffmpeg_args(false, None).join(" ").contains("hwdownload"));
     assert!(args.contains("-c:v h264_v4l2m2m"));
     assert!(args.contains("-fpsmax 30"));
     assert!(args.contains("dump_extra=freq=keyframe"));
@@ -296,6 +296,7 @@ fn running(program: &str, args: &[&str]) -> Running {
         hardware_refused: Arc::new(AtomicBool::new(false)),
         input,
         converter: Converter::Hardware,
+        text_generation: crate::race::burn_generation(),
         irap_at: None,
         dropped: 0,
         dropped_logged: None,
@@ -343,5 +344,15 @@ fn says_when_the_hardware_turned_the_stream_down() {
 #[test]
 fn describes_the_colours_for_the_decoders_after_it() {
     assert!(bitstream_filters().contains("colour_primaries=1"));
-    assert!(ffmpeg_args(true).join(" ").contains(&bitstream_filters()));
+    assert!(
+        ffmpeg_args(true, None)
+            .join(" ")
+            .contains(&bitstream_filters())
+    );
+}
+
+#[test]
+fn text_goes_after_the_copy_out_of_the_decoder() {
+    let args = ffmpeg_args(true, Some("drawtext=x=1")).join(" ");
+    assert!(args.contains("hwdownload,format=yuv420p,drawtext=x=1"));
 }

@@ -34,9 +34,18 @@ struct Session {
     /// when the video goes
     automatic: bool,
     last_video: Instant,
+    /// Where its files go
+    dir: PathBuf,
 }
 
+/// Told the files of each recording that ended
+pub type OnFinished = Box<dyn Fn(PathBuf, Vec<String>) + Send + Sync>;
+/// Who's flying, for the names of the files
+pub type Label = Box<dyn Fn() -> String + Send + Sync>;
+
 pub struct Recorder {
+    on_finished: Mutex<Option<OnFinished>>,
+    label: Mutex<Option<Label>>,
     session: Mutex<Option<Session>>,
     cfg: Mutex<RecordingSettings>,
     /// Why recording stopped on its own (disk full, pipeline error)
@@ -145,10 +154,35 @@ impl Recorder {
     pub fn new(cfg: RecordingSettings) -> Self {
         let auto = cfg.auto_start;
         Self {
+            on_finished: Mutex::new(None),
+            label: Mutex::new(None),
             session: Mutex::new(None),
             cfg: Mutex::new(cfg),
             error: Mutex::new(None),
             auto_start_pending: AtomicBool::new(auto),
+        }
+    }
+
+    pub fn on_finished(&self, f: OnFinished) {
+        *self.on_finished.lock().unwrap() = Some(f);
+    }
+
+    pub fn label_from(&self, f: Label) {
+        *self.label.lock().unwrap() = Some(f);
+    }
+
+    /// Hands the session's files to whoever wants to know
+    fn finished(&self, session: &Session) {
+        let names: Vec<String> = session_files(&session.dir, &session.stem)
+            .into_iter()
+            .map(|(name, _, _)| name)
+            .rev()
+            .collect();
+        if names.is_empty() {
+            return;
+        }
+        if let Some(f) = self.on_finished.lock().unwrap().as_ref() {
+            f(session.dir.clone(), names);
         }
     }
 
@@ -235,7 +269,18 @@ impl Recorder {
             ));
         }
 
-        let stem = format!("{}-{}", sanitize(&cfg.prefix), local_timestamp());
+        let label = self
+            .label
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map(|f| sanitize_label(&f()))
+            .unwrap_or_default();
+        let stem = if label.is_empty() {
+            format!("{}-{}", sanitize(&cfg.prefix), local_timestamp())
+        } else {
+            format!("{}-{label}-{}", sanitize(&cfg.prefix), local_timestamp())
+        };
         let ext = cfg.format.extension();
         // With splitting on, splitmuxsink fills in the %03d for each part
         let location = if cfg.split_minutes > 0 || max_file_bytes > 0 {
@@ -325,6 +370,7 @@ impl Recorder {
             waiting_for_keyframe: true,
             automatic,
             last_video: Instant::now(),
+            dir,
         });
         Ok(())
     }
@@ -335,6 +381,7 @@ impl Recorder {
         };
         self.auto_start_pending.store(false, Ordering::Relaxed);
         finish(&session);
+        self.finished(&session);
         eprintln!(
             "[rec] stopped after {}s",
             session.started.elapsed().as_secs()
@@ -343,8 +390,10 @@ impl Recorder {
     }
 
     fn stop_with_error(&self, reason: String) {
-        if let Some(session) = self.session.lock().unwrap().take() {
+        let ended = self.session.lock().unwrap().take();
+        if let Some(session) = ended {
             finish(&session);
+            self.finished(&session);
         }
         self.auto_start_pending.store(false, Ordering::Relaxed);
         eprintln!("[rec] {reason}");
@@ -365,6 +414,7 @@ impl Recorder {
                 drop(guard);
                 if let Some(session) = ended {
                     finish(&session);
+                    self.finished(&session);
                 }
                 eprintln!("[rec] stopped: no video for {}s", VIDEO_GONE.as_secs());
                 // The next video gets a file of its own
@@ -641,13 +691,25 @@ fn local_timestamp() -> String {
     )
 }
 
+/// A pilot's name in a file name: letters in any script (Hangul too) and
+/// digits; spaces become `_`, anything else goes
+pub fn sanitize_label(label: &str) -> String {
+    let cleaned: String = label
+        .trim()
+        .chars()
+        .map(|c| if c.is_whitespace() { '_' } else { c })
+        .filter(|c| c.is_alphanumeric() || *c == '-' || *c == '_')
+        .collect();
+    cleaned.chars().take(32).collect()
+}
+
 fn sanitize(prefix: &str) -> String {
     let cleaned: String = prefix
         .chars()
         .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
         .collect();
     if cleaned.is_empty() {
-        "ystreamer".into()
+        "aerorush".into()
     } else {
         cleaned
     }

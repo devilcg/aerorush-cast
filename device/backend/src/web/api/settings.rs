@@ -87,6 +87,7 @@ pub(super) fn validate(s: &Settings) -> Result<(), String> {
         ));
     }
     s.overlay.validate()?;
+    s.race.validate()?;
     s.wifi.validate()?;
     s.ethernet.validate()?;
     s.rtsp.validate()?;
@@ -172,6 +173,10 @@ pub(super) async fn commit(sv: &Services, next: Settings) -> Result<Json<Saved>,
     }
 
     if next.input != prev.input {
+        if next.input.mode != prev.input.mode {
+            // A replay mustn't mix two sources
+            sv.replay.clear();
+        }
         sv.input.set_mode(next.input.mode);
         sv.uvc.apply(&next.input.uvc);
         if next.input.rtmp != prev.input.rtmp {
@@ -254,6 +259,11 @@ pub(super) async fn commit(sv: &Services, next: Settings) -> Result<Json<Saved>,
         if saved.recording.button != prev.recording.button {
             sv.button.configure((&saved.recording.button).into());
         }
+    }
+
+    if saved.race != prev.race {
+        sv.race.set_cfg(&saved.race);
+        sv.replay.set_keep(saved.race.replay_seconds);
     }
 
     if saved.overlay != prev.overlay {

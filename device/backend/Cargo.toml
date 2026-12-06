@@ -1,6 +1,6 @@
 [package]
 name = "ystreamer"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "Video from DJI goggles or a USB camera to HDMI, streams, the browser and recordings"
@@ -36,7 +36,7 @@ depends = """$auto,
     network-manager, dnsmasq-base, wpasupplicant, iw, iproute2, avahi-daemon,
     udisks2, kmod, util-linux, passwd, systemd, curl, ca-certificates, tzdata"""
 recommends = "raspi-utils-core, openssh-server"
-suggests = "wireguard-tools, tailscale, usbmuxd"
+suggests = "wireguard-tools, tailscale, usbmuxd, fonts-nanum"
 
 [dependencies]
 # async runtime (used by the web server thread)
@@ -78,6 +78,8 @@ ed25519-dalek = "3.0.0"
 # RTMP server side, for the RTMP input
 rml_rtmp = "0.8"
 subtle = "2.6"
+# RotorHazard timer client (Socket.IO over a WebSocket)
+tokio-tungstenite = "0.29"
 # NDI's runtime is opened at run time when installed, never linked
 libloading = "0.8"
 

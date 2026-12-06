@@ -111,6 +111,10 @@ pub fn start(
                 input_rx,
             ));
             tokio::spawn(crate::system::drives::watch());
+            tokio::spawn(crate::race::rotorhazard::run(
+                Arc::clone(&services.store),
+                Arc::clone(&services.race),
+            ));
             tokio::spawn(crate::system::update::watch(Arc::clone(&services.store)));
             tokio::spawn(finish_recording_on_exit(Arc::clone(&services.recorder)));
             tokio::spawn(reload_login_on_hangup(Arc::clone(&services.auth)));
@@ -157,6 +161,8 @@ pub fn start(
                 ));
             let app = Router::new()
                 .route("/health", get(health))
+                // A recording's QR link: no login, one file, for a while
+                .route("/dl/{token}", get(download_offer))
                 .nest("/api", crate::web::api::router(services).merge(watching))
                 .fallback_service(
                     get(ui::serve).layer(tower_http::compression::CompressionLayer::new()),
@@ -330,6 +336,62 @@ async fn recording_watch(
         }
         last = Some(status);
     }
+}
+
+/// The file behind a QR link
+async fn download_offer(
+    axum::extract::State(state): axum::extract::State<AppState>,
+    axum::extract::Path(token): axum::extract::Path<String>,
+) -> axum::response::Response {
+    use axum::http::{StatusCode, header};
+    use axum::response::IntoResponse;
+    let gone = || {
+        (
+            StatusCode::NOT_FOUND,
+            [(header::CONTENT_TYPE, "text/plain; charset=utf-8")],
+            "이 다운로드 링크는 만료되었습니다 / This download link has expired",
+        )
+            .into_response()
+    };
+    let Some((dir, name)) = state.services.downloads.resolve(&token) else {
+        return gone();
+    };
+    let Ok(path) = crate::output::recording::resolve(&dir, &name) else {
+        return gone();
+    };
+    let Ok(file) = tokio::fs::File::open(&path).await else {
+        return gone();
+    };
+    let len = file.metadata().await.map(|m| m.len()).unwrap_or(0);
+    let mime = if name.ends_with(".mp4") {
+        "video/mp4"
+    } else {
+        "video/mp2t"
+    };
+    // RFC 5987, so Hangul names arrive intact
+    let encoded: String = name
+        .bytes()
+        .map(|b| match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' => (b as char).to_string(),
+            _ => format!("%{b:02X}"),
+        })
+        .collect();
+    let body = axum::body::Body::from_stream(tokio_util::io::ReaderStream::new(file));
+    (
+        [
+            (header::CONTENT_TYPE, mime.to_string()),
+            (header::CONTENT_LENGTH, len.to_string()),
+            (
+                header::CONTENT_DISPOSITION,
+                format!(
+                    "attachment; filename=\"recording.{}\"; filename*=UTF-8''{encoded}",
+                    if mime == "video/mp4" { "mp4" } else { "ts" }
+                ),
+            ),
+        ],
+        body,
+    )
+        .into_response()
 }
 
 /// The updater reads the version to tell that a new one has come up

@@ -2,7 +2,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, RwLock};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use gstreamer as gst;
 use gstreamer::prelude::*;
@@ -39,6 +39,9 @@ pub struct Overlay {
     /// The picture reaching HDMI and the browsers already has the logo in
     /// it, so they mustn't draw it a second time
     burned: AtomicBool,
+    /// Shown on HDMI for a while in place of the logo, e.g. the QR code to
+    /// download a recording
+    flash: RwLock<Option<(Arc<Logo>, Instant)>>,
 }
 
 impl Overlay {
@@ -56,6 +59,7 @@ impl Overlay {
             cfg: RwLock::new(cfg.clone()),
             version: AtomicU64::new(1),
             burned: AtomicBool::new(false),
+            flash: RwLock::new(None),
         })
     }
 
@@ -74,6 +78,27 @@ impl Overlay {
             return None;
         }
         Some((self.logo()?, cfg))
+    }
+
+    /// Shows `picture` on HDMI for `time`
+    pub fn flash(&self, picture: Logo, time: Duration) {
+        *self.flash.write().unwrap() = Some((Arc::new(picture), Instant::now() + time));
+        self.version.fetch_add(1, Ordering::Relaxed);
+    }
+
+    /// The picture being flashed, if its time isn't up
+    pub fn flashing(&self) -> Option<Arc<Logo>> {
+        let current = self.flash.read().unwrap().clone();
+        match current {
+            Some((picture, until)) if Instant::now() < until => Some(picture),
+            Some(_) => {
+                *self.flash.write().unwrap() = None;
+                // The logo, if any, has to be put back on the screen
+                self.version.fetch_add(1, Ordering::Relaxed);
+                None
+            }
+            None => None,
+        }
     }
 
     pub fn burned(&self) -> bool {

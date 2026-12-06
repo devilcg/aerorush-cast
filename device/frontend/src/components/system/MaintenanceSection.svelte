@@ -10,6 +10,7 @@
   import Switch from "@/components/ui/Switch.svelte";
   import ConfirmDialog from "@/components/ui/ConfirmDialog.svelte";
   import DumlMonitor from "@/components/system/DumlMonitor.svelte";
+  import TelemetryCapture from "@/components/system/TelemetryCapture.svelte";
   import UpdateCard from "@/components/system/UpdateCard.svelte";
   import { btn } from "@/components/ui/buttons";
   import { developer } from "@/stores/developer.svelte";
@@ -238,6 +239,7 @@
     </Card>
 
     <DumlMonitor />
+    <TelemetryCapture />
   {/if}
 </div>
 

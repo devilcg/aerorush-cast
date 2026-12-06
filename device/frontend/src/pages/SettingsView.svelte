@@ -9,6 +9,7 @@
   import RecordingPage from "@/pages/RecordingPage.svelte";
   import PerformancePage from "@/pages/PerformancePage.svelte";
   import LogsPage from "@/pages/LogsPage.svelte";
+  import RacePage from "@/pages/RacePage.svelte";
   import { developer } from "@/stores/developer.svelte";
   import ConfirmDialog from "@/components/ui/ConfirmDialog.svelte";
   import { btn } from "@/components/ui/buttons";
@@ -99,6 +100,8 @@
     {/if}
   {:else if page.id === "performance"}
     <PerformancePage />
+  {:else if page.id === "race"}
+    <RacePage bind:race={settings.draft.race} {tab} />
   {:else if page.id === "logs"}
     <LogsPage />
   {:else if page.id === "display"}

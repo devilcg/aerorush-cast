@@ -67,7 +67,7 @@ impl DjiVideo {
             transcoder: {
                 let fanout = Arc::clone(&fanout);
                 Transcoder::new(Arc::new(move |au: &[u8]| {
-                    fanout.video(InputMode::DjiFpv, au);
+                    fanout.video_converted(InputMode::DjiFpv, au);
                 }))
             },
             fanout,

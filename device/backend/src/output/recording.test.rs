@@ -103,3 +103,10 @@ fn knows_when_the_drive_is_gone() {
         &[]
     ));
 }
+
+#[test]
+fn pilot_names_in_file_names() {
+    assert_eq!(sanitize_label(" 김 에어로 "), "김_에어로");
+    assert_eq!(sanitize_label("Aero/Kim:1"), "AeroKim1");
+    assert_eq!(sanitize_label(""), "");
+}

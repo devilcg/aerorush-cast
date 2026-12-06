@@ -45,6 +45,12 @@ see. One USB-C cable in, and every output at the same time:
 - **Recording** - MP4 or MPEG-TS to the SD card or a USB drive, started by hand,
   automatically when video arrives, or with a physical button.
 
+**Race and classroom tools** (0.2.0): the pilot's name, race clock and laps drawn into the
+video (streams and recordings too), laps and race clock from a **RotorHazard** timer, an
+**instant replay** of the last seconds, recordings named after each student with a
+**download QR code** on the TV afterwards, and a 2×2 **multiview** of several boxes.
+See [docs/RACE.ko.md](docs/RACE.ko.md).
+
 It also changes the **air unit's camera settings** from the browser, shows the
 **goggles' battery and link quality**, passes the goggles' link through to
 **DJI Fly** on an Android phone, offers **remote access** through

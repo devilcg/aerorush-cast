@@ -3804,7 +3804,7 @@ dependencies = [
 
 [[package]]
 name = "ystreamer"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -3834,6 +3834,7 @@ dependencies = [
  "sha2 0.10.9",
  "subtle",
  "tokio",
+ "tokio-tungstenite",
  "tokio-util",
  "tower-http",
  "webrtc",

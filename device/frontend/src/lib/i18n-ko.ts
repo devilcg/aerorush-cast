@@ -747,6 +747,102 @@ export const KO: Record<string, string> = {
   CHZZK: "치지직 (CHZZK)",
   SOOP: "SOOP (숲)",
   "· on this device": "· 이 기기",
+  // ------------------------------------------------- race & class (0.2.0)
+  "Race clock": "레이스 시계",
+  "Use name": "적용",
+  "Race & class": "대회·교육",
+  Multiview: "멀티뷰",
+  Pilot: "파일럿",
+  "Shown on the video and used in recording names.":
+    "영상에 표시되고 녹화 파일 이름에도 들어갑니다.",
+  "Who's flying": "지금 비행하는 사람",
+  "Pilot set": "파일럿을 바꿨어요",
+  "From the timer's heat:": "타이머의 히트에서:",
+  "Following the RotorHazard timer.": "RotorHazard 타이머를 따릅니다.",
+  "A stopwatch you start and stop here.":
+    "여기서 시작·정지하는 스톱워치입니다.",
+  Racing: "레이스 중",
+  Staging: "출발 대기",
+  "Race over": "레이스 종료",
+  Ready: "준비",
+  Stop: "정지",
+  Start: "시작",
+  "Not connected to RotorHazard": "RotorHazard에 연결되지 않음",
+  "Instant replay": "인스턴트 리플레이",
+  "The last seconds of video, kept in memory.":
+    "최근 몇 초의 영상을 메모리에 보관합니다.",
+  "Show again": "다시 보기",
+  "Plays on HDMI, the browsers and the streams, then goes back to live.":
+    "HDMI·브라우저·송출에 재생한 뒤 라이브로 돌아갑니다.",
+  Replay: "리플레이",
+  "Replaying…": "리플레이 중…",
+  "Save as a clip": "클립으로 저장",
+  "Into the recordings folder, with a QR code to download it.":
+    "녹화 폴더에 저장하고, 받을 수 있는 QR 코드를 만듭니다.",
+  "Save clip": "클립 저장",
+  "Clip saved": "클립을 저장했어요",
+  "After each recording, a QR code shows on HDMI for 45 seconds. Phones on the same network can scan it.":
+    "녹화가 끝날 때마다 HDMI 화면에 QR 코드가 45초 동안 뜹니다. 같은 네트워크의 휴대폰으로 찍으면 받을 수 있어요.",
+  "QR code": "QR 코드",
+  "The link works for an hour.": "링크는 1시간 동안 유효합니다.",
+  "The box has no network address yet.": "박스에 아직 네트워크 주소가 없어요.",
+  "Nothing recorded yet.": "아직 녹화한 것이 없어요.",
+  "Text on the video": "영상 위 글자",
+  "Drawn into the picture itself, so HDMI, browsers, streams and recordings all have it.":
+    "화면 자체에 그려 넣어서 HDMI·브라우저·송출·녹화 모두에 나옵니다.",
+  "Draw text": "글자 넣기",
+  "Takes a decode and an encode on the Pi and adds a little delay. Not for USB cameras.":
+    "라즈베리파이에서 디코딩·인코딩을 한 번 더 해서 지연이 조금 늘어요. USB 카메라 입력에는 적용되지 않습니다.",
+  "Pilot's name": "파일럿 이름",
+  Laps: "랩",
+  "From RotorHazard.": "RotorHazard에서 가져옵니다.",
+  "Text size": "글자 크기",
+  "No font for the text on this device. Install fonts-nanum.":
+    "이 장치에 글꼴이 없어요. fonts-nanum을 설치하세요.",
+  "Laps and the race clock from a RotorHazard timer on the network.":
+    "네트워크의 RotorHazard 타이머에서 랩과 레이스 시계를 받아옵니다.",
+  "Timer address": "타이머 주소",
+  "e.g. 192.168.4.20 or rotorhazard.local:5000":
+    "예: 192.168.4.20 또는 rotorhazard.local:5000",
+  Seat: "좌석",
+  "The node this box's pilot flies on.":
+    "이 박스의 파일럿이 쓰는 노드(좌석)입니다.",
+  "Pilot from the heat": "히트의 파일럿 사용",
+  "Uses the callsign in the current heat instead of the name typed in.":
+    "입력한 이름 대신 현재 히트의 콜사인을 씁니다.",
+  Keep: "보관 시간",
+  "Kept in memory; longer takes more of it.":
+    "메모리에 보관하므로 길수록 메모리를 더 씁니다.",
+  "Other boxes to show side by side on the Multiview tab.":
+    "멀티뷰 탭에 나란히 보여줄 다른 박스들입니다.",
+  "Each box needs viewing without a password, or a login in its own tab first.":
+    "각 박스는 비밀번호 없이 보기가 허용돼 있거나, 먼저 그 박스 탭에서 로그인해야 합니다.",
+  "Add the other boxes' addresses on the Settings tab.":
+    "설정 탭에서 다른 박스 주소를 추가하세요.",
+  "Telemetry capture": "텔레메트리 수집",
+  "Records every DUML frame with the time, for working out where altitude and speed are. Fly something known, mark it, then compare the frames on a computer.":
+    "모든 DUML 프레임을 시간과 함께 기록해 고도·속도 위치를 찾는 도구입니다. 정해진 동작으로 비행하면서 표시를 남기고, 컴퓨터에서 프레임을 비교하세요.",
+  Capturing: "수집 중",
+  Capture: "수집",
+  "Kept in memory until downloaded.": "내려받을 때까지 메모리에 보관합니다.",
+  "Stop and download": "정지하고 내려받기",
+  Ground: "지상",
+  Hover: "호버링",
+  Climb: "상승",
+  Descend: "하강",
+  "Full speed": "최고 속도",
+  Land: "착륙",
+  Note: "메모",
+  "No capture running": "수집 중이 아니에요",
+  "Nothing to replay yet": "아직 리플레이할 영상이 없어요",
+  "Already replaying": "이미 리플레이 중이에요",
+  "Nothing to save yet": "아직 저장할 영상이 없어요",
+  "No download to show": "보여줄 다운로드가 없어요",
+  "The RotorHazard seat must be 1-8": "RotorHazard 좌석은 1-8이어야 해요",
+  "Text size must be 2-15% of the picture height":
+    "글자 크기는 화면 높이의 2-15%여야 해요",
+  "The replay can keep 10-60 seconds":
+    "리플레이는 10-60초까지 보관할 수 있어요",
 };
 
 /** Text with values in it. Tried in order after the exact matches */
@@ -832,4 +928,17 @@ export const KO_PATTERNS: [RegExp, (...m: string[]) => string][] = [
   ],
   [/^Request failed \((.+)\)$/, (s) => `요청 실패 (${s})`],
   [/^Rec (.+)$/, (t) => `녹화 ${t}`],
+  [/^Seat (\d)$/, (n) => `좌석 ${n}`],
+  [/^Box (\d)$/, (n) => `박스 ${n}`],
+  [/^Marked: (.+)$/, (m) => `표시함: ${m}`],
+  [/^(\d+) s$/, (n) => `${n}초`],
+  [
+    /^(\d+) frames, (\d+) s(, (\d+) dropped)?$/,
+    (f, t, _d, n) => `프레임 ${f}개, ${t}초${n ? `, ${n}개 버림` : ""}`,
+  ],
+  [/^RotorHazard: (.+)$/, (e) => `RotorHazard: ${e}`],
+  [
+    /^Not connected to RotorHazard: (.+)$/,
+    (e) => `RotorHazard에 연결되지 않음: ${e}`,
+  ],
 ];

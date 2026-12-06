@@ -76,7 +76,7 @@ impl Default for RecordingSettings {
         Self {
             path: "/var/lib/ystreamer/recordings".into(),
             format: RecordingFormat::Mp4,
-            prefix: "ystreamer".into(),
+            prefix: "aerorush".into(),
             split_minutes: 10,
             auto_start: false,
             reserve_mb: 500,

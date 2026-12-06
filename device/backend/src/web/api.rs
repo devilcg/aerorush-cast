@@ -2,6 +2,7 @@ mod access;
 mod display;
 mod input;
 mod network;
+mod race;
 mod recording;
 mod settings;
 mod streaming;
@@ -63,6 +64,10 @@ pub struct Services {
     pub legacy: Arc<crate::input::legacy::LegacySource>,
     pub rtmp_input: Arc<crate::input::rtmp::RtmpSource>,
     pub passthrough: Arc<crate::input::passthrough::Passthrough>,
+    pub race: Arc<crate::race::Race>,
+    pub replay: Arc<crate::race::replay::Replay>,
+    pub downloads: Arc<crate::race::downloads::Downloads>,
+    pub fanout: Arc<crate::input::Fanout>,
 }
 
 pub fn router<S>(services: Services) -> Router<S> {
@@ -135,6 +140,12 @@ pub fn router<S>(services: Services) -> Router<S> {
         )
         .route("/duml", get(system::duml_status).delete(system::duml_clear))
         .route("/duml/send", post(system::duml_send))
+        .route(
+            "/duml/capture",
+            get(system::duml_capture_download).post(system::duml_capture_start),
+        )
+        .route("/duml/capture/status", get(system::duml_capture_status))
+        .route("/duml/capture/mark", post(system::duml_capture_mark))
         .route("/srt", get(streaming::srt_status))
         .route("/rtmp", get(streaming::rtmp_status))
         .route("/udp", get(streaming::udp_status))
@@ -167,6 +178,12 @@ pub fn router<S>(services: Services) -> Router<S> {
                 .delete(display::overlay_remove)
                 .layer(DefaultBodyLimit::max(16 << 20)),
         )
+        .route("/race", get(race::race_status))
+        .route("/race/timer/{action}", post(race::timer))
+        .route("/race/pilot", put(race::set_pilot))
+        .route("/race/replay/play", post(race::replay_play))
+        .route("/race/replay/save", post(race::replay_save))
+        .route("/race/download-qr", get(race::download_qr))
         .route("/splash", get(display::splash_status))
         .route("/splash/preview", get(display::splash_preview))
         .route(

@@ -10,6 +10,7 @@ import Cable from "@lucide/svelte/icons/cable";
 import Activity from "@lucide/svelte/icons/activity";
 import ScrollText from "@lucide/svelte/icons/scroll-text";
 import SquareTerminal from "@lucide/svelte/icons/square-terminal";
+import Flag from "@lucide/svelte/icons/flag";
 
 export interface NavTab {
   id: string;
@@ -103,6 +104,17 @@ export const SETTINGS_PAGES: NavPage[] = [
     ],
   },
   {
+    id: "race",
+    label: "Race & class",
+    sections: ["race"],
+    icon: Flag,
+    tabs: [
+      { id: "live", label: "Live", sections: [] },
+      { id: "settings", label: "Settings", sections: ["race"] },
+      { id: "multiview", label: "Multiview", sections: [] },
+    ],
+  },
+  {
     id: "performance",
     label: "Performance",
     sections: [],
@@ -143,7 +155,7 @@ export const SETTINGS_PAGES: NavPage[] = [
 ];
 
 export const NAV_GROUPS: { label: string; pages: NavPage[] }[] = [
-  ["Video", ["input", "streaming", "recording", "display"]],
+  ["Video", ["input", "streaming", "recording", "display", "race"]],
   ["Device", ["network", "system"]],
   ["Diagnostics", ["performance", "logs", "terminal"]],
 ].map(([label, ids]) => ({

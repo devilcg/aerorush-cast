@@ -14,6 +14,10 @@
   import Snackbar from "@/components/layout/Snackbar.svelte";
   import WatchPage from "@/pages/WatchPage.svelte";
   import SettingsView from "@/pages/SettingsView.svelte";
+  import Player from "@/components/watch/Player.svelte";
+
+  // Just the video, e.g. a tile of another box's multiview
+  const kiosk = new URLSearchParams(location.search).has("kiosk");
 
   const route = $derived(routeOf(address.path));
   const page = $derived(route.page);
@@ -59,6 +63,10 @@
   <StartupScreen>
     <LoginForm reason="This device is password protected." />
   </StartupScreen>
+{:else if kiosk}
+  <div class="kiosk fixed inset-0 flex items-center bg-black">
+    <div class="w-full"><Player /></div>
+  </div>
 {:else}
   <Shell
     current={wantsLogin ? "login" : page.id}

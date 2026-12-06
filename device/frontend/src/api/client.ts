@@ -33,6 +33,7 @@ import type {
   StorageOption,
   Transfer,
 } from "@/types/recording";
+import type { Download, RaceStatus } from "@/types/race";
 
 let onUnauthorized: () => void = () => {};
 
@@ -181,6 +182,17 @@ export const api = {
   legacyCaptureUrl: "/api/input/legacy/capture",
   duml: () => request<DumlStatus>("GET", "/duml"),
   clearDuml: () => request<void>("DELETE", "/duml"),
+  captureStatus: () =>
+    request<{
+      active: boolean;
+      frames: number;
+      seconds: number;
+      dropped: number;
+    }>("GET", "/duml/capture/status"),
+  captureStart: () => request<void>("POST", "/duml/capture"),
+  captureMark: (label: string) =>
+    request<void>("POST", "/duml/capture/mark", { label }),
+  captureUrl: (stop: boolean) => `/api/duml/capture?stop=${stop}`,
   sendDuml: (frame: {
     dst: number;
     cmd_set: number;
@@ -188,6 +200,16 @@ export const api = {
     payload: string;
   }) => request<void>("POST", "/duml/send", frame),
   overlay: () => request<OverlayStatus>("GET", "/overlay"),
+  race: () => request<RaceStatus>("GET", "/race"),
+  raceTimer: (action: "start" | "stop" | "reset") =>
+    request<RaceStatus>("POST", `/race/timer/${action}`),
+  racePilot: (name: string) =>
+    request<RaceStatus>("PUT", "/race/pilot", { name }),
+  replayPlay: () => request<RaceStatus>("POST", "/race/replay/play"),
+  replaySave: () =>
+    request<{ name: string; download: Download }>("POST", "/race/replay/save"),
+  downloadQrUrl: (token: string) =>
+    `/api/race/download-qr?t=${encodeURIComponent(token)}`,
   uploadOverlay: (png: Blob) => request<void>("PUT", "/overlay/image", png),
   removeOverlay: () => request<void>("DELETE", "/overlay/image"),
   /** Served to anyone allowed to watch; `v` busts the browser cache */

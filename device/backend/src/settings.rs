@@ -2,6 +2,7 @@ mod device;
 mod display;
 mod ethernet;
 mod input;
+mod race;
 mod recording;
 mod streaming;
 mod wifi;
@@ -10,6 +11,7 @@ pub use device::*;
 pub use display::*;
 pub use ethernet::*;
 pub use input::*;
+pub use race::*;
 pub use recording::*;
 pub use streaming::*;
 pub use wifi::*;
@@ -51,6 +53,7 @@ pub struct Settings {
     pub display: DisplaySettings,
     pub splash: SplashSettings,
     pub overlay: OverlaySettings,
+    pub race: RaceSettings,
     pub advanced: AdvancedSettings,
 }
 
