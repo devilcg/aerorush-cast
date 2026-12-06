@@ -50,6 +50,10 @@ FPV 대회와 드론 수업에 맞춘 기능입니다. 웹 화면 왼쪽 메뉴 
     <td width="50%"><img src="docs/images/race-overlay.png" alt="파일럿 이름, 레이스 시계, 랩이 들어간 녹화 영상" width="100%" /><br /><sub><b>녹화 파일에 그대로 남는 이름·시계·랩</b></sub></td>
     <td width="50%"><img src="docs/images/race-page.png" alt="대회·교육 화면" width="100%" /><br /><sub><b>대회·교육 화면: 파일럿, 시계, 리플레이, 다운로드 QR</b></sub></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/race-settings.png" alt="대회·교육 설정 화면" width="100%" /><br /><sub><b>설정: 영상 위 글자, RotorHazard 좌석, 리플레이 시간, 멀티뷰</b></sub></td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 👉 **사용법:** [docs/RACE.ko.md](docs/RACE.ko.md) &nbsp;·&nbsp; 바뀐 점: [CHANGELOG.md](CHANGELOG.md)

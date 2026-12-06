@@ -2,6 +2,10 @@
 
 웹 화면 왼쪽 메뉴의 **대회·교육**에 모여 있습니다. 탭은 **실시간 · 설정 · 멀티뷰** 세 개입니다.
 
+<img src="images/race-page.png" alt="대회·교육 실시간 탭" width="49%" /> <img src="images/race-settings.png" alt="대회·교육 설정 탭" width="49%" />
+
+<img src="images/race-overlay.png" alt="이름·시계·랩이 들어간 녹화 영상" width="70%" />
+
 ## 1. 영상 위 글자 (파일럿 이름·시계·랩)
 
 1. **대회·교육 → 설정 → 영상 위 글자 → 글자 넣기**를 켜고 저장합니다.
