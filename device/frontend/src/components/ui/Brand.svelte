@@ -9,7 +9,7 @@
 >
   <img src="/logo.svg" alt="" class={small ? "h-5 w-5" : "h-6 w-6"} />
   <div class="flex flex-col gap-y-0.5 leading-none">
-    <span> AeroRush Cast </span>
+    <span class="text-[#f5770f]"> AeroRush Cast </span>
     <span class="text-xs font-normal text-muted"> by AERORUSH FPV </span>
   </div>
 </span>
