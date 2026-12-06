@@ -1,6 +1,7 @@
 //! Race and classroom tools: who's flying and a clock, drawn into the
 //! picture; lap times from a RotorHazard timer; the instant replay; a QR
 //! code to take a recording home
+pub mod auto;
 pub mod burn;
 pub mod downloads;
 pub mod replay;
@@ -57,7 +58,49 @@ pub struct Heat {
     pub laps: u32,
     pub last_lap: Option<String>,
     pub best_lap: Option<String>,
+    /// The last lap's time, for cutting its clip
+    #[serde(skip)]
+    pub last_lap_ms: Option<u64>,
+    #[serde(skip)]
+    pub best_lap_ms: Option<u64>,
     pub finished: bool,
+}
+
+/// What happened in a race, for whatever acts on it (see `auto`)
+#[derive(Clone, Debug, PartialEq)]
+pub enum RaceEvent {
+    /// Staging or racing began
+    Started,
+    Ended,
+    /// A lap that's this seat's best of the heat so far
+    BestLap {
+        number: u32,
+        ms: u64,
+    },
+}
+
+impl Heat {
+    /// What changed from `before` to `self`
+    pub fn events(&self, before: &Heat) -> Vec<RaceEvent> {
+        let running = |s: RaceStatus| matches!(s, RaceStatus::Staging | RaceStatus::Racing);
+        let mut out = Vec::new();
+        if running(self.status) && !running(before.status) {
+            out.push(RaceEvent::Started);
+        }
+        if self.status == RaceStatus::Done && running(before.status) {
+            out.push(RaceEvent::Ended);
+        }
+        if self.laps > before.laps
+            && let (Some(last), Some(best)) = (self.last_lap_ms, self.best_lap_ms)
+            && last == best
+        {
+            out.push(RaceEvent::BestLap {
+                number: self.laps,
+                ms: last,
+            });
+        }
+        out
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
@@ -103,6 +146,7 @@ impl Stopwatch {
 struct State {
     stopwatch: Stopwatch,
     heat: Heat,
+    events: Option<std::sync::mpsc::Sender<RaceEvent>>,
     link: TimerLink,
     replaying: bool,
 }
@@ -221,7 +265,22 @@ impl Race {
     }
 
     pub fn set_heat(&self, update: impl FnOnce(&mut Heat)) {
-        update(&mut self.state.lock().unwrap().heat);
+        let mut st = self.state.lock().unwrap();
+        let before = st.heat.clone();
+        update(&mut st.heat);
+        let events = st.heat.events(&before);
+        if let Some(tx) = &st.events {
+            for e in events {
+                let _ = tx.send(e);
+            }
+        }
+    }
+
+    /// Where race events go from now on
+    pub fn subscribe(&self) -> std::sync::mpsc::Receiver<RaceEvent> {
+        let (tx, rx) = std::sync::mpsc::channel();
+        self.state.lock().unwrap().events = Some(tx);
+        rx
     }
 
     pub fn set_link(&self, link: TimerLink) {

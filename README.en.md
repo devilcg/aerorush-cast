@@ -38,6 +38,8 @@ and recordings - all at once, set up from a web interface.
 
 - 🏷️ **Text on the video** — pilot name, race clock and laps drawn into the picture, so TV, live streams and recordings all carry them
 - ⏱️ **RotorHazard** — race clock, laps and the heat's pilot from a RotorHazard timer; pick a seat per box
+- 🎬 **Record each race** (0.3.0) — starts at staging, stops after the finish, then a download QR code
+- 🏆 **Best lap clips** (0.3.0) — each heat's best lap for this seat, saved automatically
 - ⏪ **Instant replay** — show the last 10–60 s again on every output, or save it as a clip
 - 🎓 **Per-student recordings + QR** — files named after the pilot; a download QR code on the TV after each recording
 - 🖥️ **Multiview** — up to four boxes side by side

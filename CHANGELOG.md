@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+RotorHazard 자동화 / RotorHazard automation (대회·교육 → 설정 → RotorHazard)
+
+- 레이스마다 자동 녹화: 출발 대기에 시작, 레이스 끝나고 5초 뒤 정지, 끝나면 HDMI에 다운로드 QR
+  / Record each race: starts at staging, stops 5 s after the end, then the download QR code
+- 베스트 랩 클립: 히트마다 이 좌석의 최고 랩(앞 2초·뒤 1초 포함)을 녹화 폴더에 저장, 더 빠른 랩이 나오면 교체
+  / Best lap clips: this seat's best lap of each heat, replaced when a faster one comes
+
 ## 0.2.0
 
 대회·교육 기능 / Race & classroom tools (메뉴 "대회·교육")

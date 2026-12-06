@@ -80,8 +80,8 @@ fn laps_for_the_seat() {
         {"laps":[],"pilot":null},
         {"laps":[
             {"lap_number":0,"lap_time_formatted":"0:01.200","deleted":false},
-            {"lap_number":1,"lap_time_formatted":"0:21.450","deleted":false},
-            {"lap_number":2,"lap_time_formatted":"0:20.880","deleted":false},
+            {"lap_number":1,"lap_time":21450,"lap_time_formatted":"0:21.450","deleted":false},
+            {"lap_number":2,"lap_time":20880.4,"lap_time_formatted":"0:20.880","deleted":false},
             {"lap_number":3,"lap_time_formatted":"0:25.000","deleted":true}
         ],"fastest_lap_index":2,"pilot":{"callsign":"AeroKim"},"finished_flag":false}
     ]}}]"#;
@@ -91,6 +91,8 @@ fn laps_for_the_seat() {
     assert_eq!(info.heat.last_lap.as_deref(), Some("0:20.880"));
     assert_eq!(info.heat.best_lap.as_deref(), Some("0:20.880"));
     assert_eq!(info.pilot, "AeroKim");
+    assert_eq!(info.heat.last_lap_ms, Some(20_880));
+    assert_eq!(info.heat.best_lap_ms, Some(20_880));
     assert_eq!(
         r.lines(Instant::now()).laps,
         "LAP 2  0:20.880  BEST 0:20.880"

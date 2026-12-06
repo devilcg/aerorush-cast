@@ -39,3 +39,43 @@ fn rotorhazard_codes() {
 fn filter_escaping() {
     assert_eq!(escape(Path::new("/a:b/c'd")), "/a\\:b/c\\'d");
 }
+
+#[test]
+fn race_events() {
+    let ready = Heat::default();
+    let staging = Heat {
+        status: RaceStatus::Staging,
+        ..Default::default()
+    };
+    assert_eq!(staging.events(&ready), vec![RaceEvent::Started]);
+    let racing = Heat {
+        status: RaceStatus::Racing,
+        ..Default::default()
+    };
+    // Staging to racing is the same race
+    assert!(racing.events(&staging).is_empty());
+    let lap1 = Heat {
+        laps: 1,
+        last_lap_ms: Some(21_450),
+        best_lap_ms: Some(21_450),
+        ..racing.clone()
+    };
+    assert_eq!(
+        lap1.events(&racing),
+        vec![RaceEvent::BestLap {
+            number: 1,
+            ms: 21_450
+        }]
+    );
+    let slower = Heat {
+        laps: 2,
+        last_lap_ms: Some(23_000),
+        ..lap1.clone()
+    };
+    assert!(slower.events(&lap1).is_empty());
+    let done = Heat {
+        status: RaceStatus::Done,
+        ..slower.clone()
+    };
+    assert_eq!(done.events(&slower), vec![RaceEvent::Ended]);
+}

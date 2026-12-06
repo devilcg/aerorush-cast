@@ -116,10 +116,18 @@ impl Replay {
     }
 
     fn snapshot(&self) -> Vec<(Instant, Vec<u8>)> {
-        self.gops
-            .lock()
-            .unwrap()
-            .iter()
+        self.snapshot_since(None)
+    }
+
+    /// From the last keyframe at or before `since` (all of it if `None`
+    /// or if nothing is that old)
+    fn snapshot_since(&self, since: Option<Instant>) -> Vec<(Instant, Vec<u8>)> {
+        let gops = self.gops.lock().unwrap();
+        let first = since
+            .and_then(|at| gops.iter().rposition(|g| g.start <= at))
+            .unwrap_or(0);
+        gops.iter()
+            .skip(first)
             .flat_map(|g| g.chunks.iter().cloned())
             .collect()
     }
@@ -180,7 +188,17 @@ impl Replay {
 
     /// Writes what's kept to `dir` as an MP4; returns the file's name
     pub fn save(&self, dir: &Path, stem: &str) -> Result<String, String> {
-        let chunks = self.snapshot();
+        self.save_since(dir, stem, None)
+    }
+
+    /// Only what came after `since` (from the keyframe before it)
+    pub fn save_since(
+        &self,
+        dir: &Path,
+        stem: &str,
+        since: Option<Instant>,
+    ) -> Result<String, String> {
+        let chunks = self.snapshot_since(since);
         if chunks.is_empty() {
             return Err("Nothing to save yet".into());
         }
@@ -313,6 +331,21 @@ mod tests {
         assert!(!r.live(P));
         assert!(r.live(IDR));
         assert!(r.live(P));
+    }
+
+    #[test]
+    fn a_window_starts_at_the_keyframe_before_it() {
+        let r = Replay::new(30);
+        r.live(IDR);
+        r.live(P);
+        std::thread::sleep(Duration::from_millis(5));
+        let mid = Instant::now();
+        std::thread::sleep(Duration::from_millis(5));
+        r.live(IDR);
+        r.live(P);
+        assert_eq!(r.snapshot_since(Some(mid)).len(), 4);
+        assert_eq!(r.snapshot_since(Some(Instant::now())).len(), 2);
+        assert_eq!(r.snapshot_since(None).len(), 4);
     }
 
     #[test]

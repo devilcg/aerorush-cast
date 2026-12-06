@@ -749,6 +749,12 @@ export const KO: Record<string, string> = {
   "· on this device": "· 이 기기",
   // ------------------------------------------------- race & class (0.2.0)
   "Race clock": "레이스 시계",
+  "Record each race": "레이스마다 자동 녹화",
+  "Starts when the race stages, stops 5 seconds after it ends. A QR code shows on HDMI after each.":
+    "출발 대기에 녹화를 시작하고 레이스가 끝나고 5초 뒤에 멈춥니다. 끝날 때마다 HDMI에 QR 코드가 뜹니다.",
+  "Best lap clips": "베스트 랩 클립",
+  "Saves this seat's best lap of each heat into the recordings folder. Laps longer than the replay length are cut short.":
+    "히트마다 이 좌석의 최고 랩을 녹화 폴더에 클립으로 저장합니다. 리플레이 보관 시간보다 긴 랩은 앞부분이 잘립니다.",
   "Use name": "적용",
   "Race & class": "대회·교육",
   Multiview: "멀티뷰",

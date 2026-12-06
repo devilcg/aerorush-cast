@@ -213,6 +213,8 @@ fn on_event(name: &str, data: &Value, seat: usize, sync: &mut Sync, race: &Race)
                     h.laps = 0;
                     h.last_lap = None;
                     h.best_lap = None;
+                    h.last_lap_ms = None;
+                    h.best_lap_ms = None;
                     h.finished = false;
                 }
                 h.status = status;
@@ -230,6 +232,8 @@ fn on_event(name: &str, data: &Value, seat: usize, sync: &mut Sync, race: &Race)
                 h.laps = 0;
                 h.last_lap = None;
                 h.best_lap = None;
+                h.last_lap_ms = None;
+                h.best_lap_ms = None;
                 h.finished = false;
             });
         }
@@ -255,6 +259,8 @@ fn on_event(name: &str, data: &Value, seat: usize, sync: &mut Sync, race: &Race)
                 h.laps = laps.count;
                 h.last_lap = laps.last;
                 h.best_lap = laps.best;
+                h.last_lap_ms = laps.last_ms;
+                h.best_lap_ms = laps.best_ms;
                 h.finished = laps.finished;
                 if let Some(p) = laps.pilot {
                     h.pilot = Some(p);
@@ -281,6 +287,8 @@ struct Laps {
     count: u32,
     last: Option<String>,
     best: Option<String>,
+    last_ms: Option<u64>,
+    best_ms: Option<u64>,
     pilot: Option<String>,
     finished: bool,
 }
@@ -296,14 +304,18 @@ impl Laps {
             .filter(|l| l["lap_number"].as_i64().unwrap_or(0) > 0)
             .collect();
         let formatted = |l: &Value| l["lap_time_formatted"].as_str().map(str::to_string);
-        let best = node["fastest_lap_index"]
+        // Milliseconds, sometimes with a fraction
+        let ms = |l: &Value| l["lap_time"].as_f64().map(|t| t.round() as u64);
+        let fastest = node["fastest_lap_index"]
             .as_u64()
-            .and_then(|i| laps.get(i as usize))
-            .and_then(formatted);
+            .and_then(|i| laps.get(i as usize));
+        let best = fastest.and_then(formatted);
         Self {
             count: counted.len() as u32,
             last: counted.last().and_then(|l| formatted(l)),
             best,
+            last_ms: counted.last().and_then(|l| ms(l)),
+            best_ms: fastest.and_then(ms),
             pilot: node["pilot"]["callsign"]
                 .as_str()
                 .filter(|c| !c.is_empty())

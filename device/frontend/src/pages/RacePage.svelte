@@ -372,6 +372,30 @@
           disabled={!race.rotorhazard.enabled}
         />
       </Field>
+      <Field
+        label="Record each race"
+        for="rh-auto-record"
+        help="Starts when the race stages, stops 5 seconds after it ends. A QR code shows on HDMI after each."
+        disabled={!race.rotorhazard.enabled}
+      >
+        <Switch
+          id="rh-auto-record"
+          bind:checked={race.rotorhazard.auto_record}
+          disabled={!race.rotorhazard.enabled}
+        />
+      </Field>
+      <Field
+        label="Best lap clips"
+        for="rh-best-lap"
+        help="Saves this seat's best lap of each heat into the recordings folder. Laps longer than the replay length are cut short."
+        disabled={!race.rotorhazard.enabled}
+      >
+        <Switch
+          id="rh-best-lap"
+          bind:checked={race.rotorhazard.best_lap_clips}
+          disabled={!race.rotorhazard.enabled}
+        />
+      </Field>
     </Card>
 
     <Card title="Instant replay">

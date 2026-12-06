@@ -130,6 +130,12 @@ fn run() -> anyhow::Result<()> {
         }));
     }
 
+    race::auto::start(
+        Arc::clone(&race),
+        Arc::clone(&recorder),
+        Arc::clone(&replay),
+    );
+
     let fanout = Arc::new_cyclic(|me: &std::sync::Weak<Fanout>| Fanout {
         burner: {
             let me = me.clone();

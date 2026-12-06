@@ -49,6 +49,10 @@ pub struct RotorHazardSettings {
     pub seat: u8,
     /// Takes the pilot's name from the heat instead of `pilot`
     pub use_heat_pilot: bool,
+    /// Records each race: from staging until a little after it ends
+    pub auto_record: bool,
+    /// Saves this seat's best lap of each heat as a clip
+    pub best_lap_clips: bool,
 }
 
 impl Default for RotorHazardSettings {
@@ -58,6 +62,8 @@ impl Default for RotorHazardSettings {
             address: String::new(),
             seat: 1,
             use_heat_pilot: true,
+            auto_record: false,
+            best_lap_clips: false,
         }
     }
 }

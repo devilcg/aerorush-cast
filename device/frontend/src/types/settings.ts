@@ -133,6 +133,10 @@ export interface Settings {
       /** From 1 */
       seat: number;
       use_heat_pilot: boolean;
+      /** Records each race, from staging until a little after the end */
+      auto_record: boolean;
+      /** Keeps this seat's best lap of each heat as a clip */
+      best_lap_clips: boolean;
     };
     replay_seconds: number;
     /** Other boxes, `host` or `host:port` */
