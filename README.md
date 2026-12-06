@@ -14,7 +14,9 @@ and recordings - all at once, set up from a web interface.
 [![Raspberry Pi 4](https://img.shields.io/badge/Raspberry%20Pi-4%20Model%20B-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
 [![Based on YStreamer](https://img.shields.io/badge/based%20on-YStreamer-3d8bff?style=flat-square)](https://github.com/YLabs-FPV/YStreamer)
 
-[**⬇️ Download**](https://github.com/devilcg/aerorush-cast/releases/latest)
+[**⬇️ Download**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
+[**📘 한국어 설치 가이드**](docs/INSTALL.ko.md) &nbsp;·&nbsp;
+[**🧰 Case (STL)**](hardware/case)
 
 </div>
 
@@ -112,6 +114,8 @@ for the details.
 
 ## Getting started
 
+> 🇰🇷 **한국어 설치 가이드: [docs/INSTALL.ko.md](docs/INSTALL.ko.md)** — 부품, GPIO 전원 배선, 케이스 STL, SD카드 굽기, 첫 접속, 고글 연결, 문제 해결.
+
 **On a blank SD card (recommended):**
 
 1. [Download the image](https://github.com/devilcg/aerorush-cast/releases/latest) (`aerorush-cast-<version>.img.xz`)
@@ -161,6 +165,9 @@ and how to submit changes.
 
 | Path                | What's inside                                                       |
 | ------------------- | ------------------------------------------------------------------- |
+| `docs/INSTALL.ko.md` | Korean install guide (AeroRush Cast) |
+| `hardware/case/`    | 3D-printable Pi 4 case with a panel USB-C power socket (STL + OpenSCAD) |
+| `branding/`         | AERORUSH FPV logo and HDMI splash preview |
 | `device/backend/`   | The AeroRush Cast service (YStreamer's, Rust, GStreamer): video, outputs, web server |
 | `device/frontend/`  | The web interface (Svelte), compiled into the backend               |
 | `device/packaging/` | The Debian package, install script and update signing               |
