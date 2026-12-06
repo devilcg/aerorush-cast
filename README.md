@@ -14,6 +14,7 @@ DJI 고글이나 USB 카메라의 실시간 영상을 라즈베리파이 4로 �
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-2563eb.svg?style=flat-square)](LICENSE)
 [![Raspberry Pi 4](https://img.shields.io/badge/Raspberry%20Pi-4%20Model%20B-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
+[![Tested](https://img.shields.io/badge/tested-Raspberry%20Pi%204%20%C2%B7%20Goggles%202%20%C2%B7%20v0.2.0-2ea44f?style=flat-square)](docs/RACE.ko.md#테스트-현황)
 [![Based on YStreamer](https://img.shields.io/badge/based%20on-YStreamer-3d8bff?style=flat-square)](https://github.com/YLabs-FPV/YStreamer)
 
 [**⬇️ 다운로드**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
@@ -33,6 +34,8 @@ DJI 고글이나 USB 카메라의 실시간 영상을 라즈베리파이 4로 �
 ---
 
 ## 🆕 새 기능 — 대회·교육용 (v0.2.0)
+
+> ✅ **테스트 완료 (2026-12):** 라즈베리파이 4 + DJI 고글 2, v0.2.0 SD 이미지에서 기본 기능(HDMI·브라우저·송출·녹화)과 대회·교육 기능 전체(영상 위 글자, RotorHazard, 리플레이, QR 다운로드, 멀티뷰)를 확인했습니다.
 
 FPV 대회와 드론 수업에 맞춘 기능입니다. 웹 화면 왼쪽 메뉴 **대회·교육**에 모여 있어요.
 

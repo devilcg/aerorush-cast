@@ -14,6 +14,7 @@ and recordings - all at once, set up from a web interface.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-2563eb.svg?style=flat-square)](LICENSE)
 [![Raspberry Pi 4](https://img.shields.io/badge/Raspberry%20Pi-4%20Model%20B-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
+[![Tested](https://img.shields.io/badge/tested-Raspberry%20Pi%204%20%C2%B7%20Goggles%202%20%C2%B7%20v0.2.0-2ea44f?style=flat-square)](docs/RACE.ko.md#테스트-현황)
 [![Based on YStreamer](https://img.shields.io/badge/based%20on-YStreamer-3d8bff?style=flat-square)](https://github.com/YLabs-FPV/YStreamer)
 
 [**⬇️ Download**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
@@ -32,6 +33,8 @@ and recordings - all at once, set up from a web interface.
 ---
 
 ## 🆕 New: race & classroom tools (v0.2.0)
+
+> ✅ **Tested (2026-12):** on a Raspberry Pi 4 with DJI Goggles 2 and the v0.2.0 SD image: the core outputs (HDMI, browser, streams, recording) and all race & classroom tools (text on the video, RotorHazard, replay, QR download, multiview).
 
 - 🏷️ **Text on the video** — pilot name, race clock and laps drawn into the picture, so TV, live streams and recordings all carry them
 - ⏱️ **RotorHazard** — race clock, laps and the heat's pilot from a RotorHazard timer; pick a seat per box

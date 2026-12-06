@@ -16,6 +16,7 @@
 - 텔레메트리 수집(개발자 도구): 모든 DUML 프레임을 시간·표시와 함께 기록해 내려받기
   / Telemetry capture (developer tools): every DUML frame with times and marks, for finding altitude and speed
 - 녹화 파일 기본 접두어 "aerorush" / Default recording prefix "aerorush"
+- ✅ 라즈베리파이 4 + 고글 2에서 전체 기능 테스트 완료 / Tested on a Raspberry Pi 4 with Goggles 2
 
 ## 0.1.2
 
