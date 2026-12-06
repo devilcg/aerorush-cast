@@ -1,9 +1,9 @@
 use super::*;
 
 const MESSAGE: &[u8] = b"ystreamer update signature test";
-/// Made with packaging/sign.sh and the release key
+/// Made with packaging/sign.sh and the AERORUSH release key
 const SIGNATURE: &str =
-    "OxHasJoikfV8ax1bSbkuiDJM+KOWrSwxhn6NFy0GUOe2HbVV7Vpint6C4rKqoMib5/c6HN2VTcjO5W7Ev09JDg==";
+    "FUVsT8sNOPtdEVHI2lhvMK7LiG5Wp8PCqfHHpzj5cvIYObdkY/2PpCZ9umQxDq46aLSQryw7cgvS6R4s9374AA==";
 
 #[test]
 fn release_key_accepts_what_sign_sh_signed() {

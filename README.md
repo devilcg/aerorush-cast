@@ -1,25 +1,29 @@
 <div align="center">
 
-<img src="device/frontend/public/logo.svg" alt="YStreamer" width="96" height="96" />
+<img src="branding/aerorush-logo-full.svg" alt="AERORUSH FPV" width="180" />
 
-# YStreamer
+# AeroRush Cast
 
-**Your FPV feed, on every screen.**
+**Your FPV feed, on every screen.** &nbsp;·&nbsp; by **AERORUSH FPV** (Cheonan · Asan)
 
-Raspberry Pi 4 software that takes the live video from your DJI goggles or a USB
+Raspberry Pi 4 box that takes the live video from your DJI goggles or a USB
 camera and sends it to an HDMI screen, any browser, RTSP/SRT/RTMP/UDP streams
 and recordings - all at once, set up from a web interface.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-2563eb.svg?style=flat-square)](LICENSE)
 [![Raspberry Pi 4](https://img.shields.io/badge/Raspberry%20Pi-4%20Model%20B-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
-[![Built with Rust](https://img.shields.io/badge/built%20with-Rust-b7410e?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![GStreamer](https://img.shields.io/badge/video-GStreamer-3d8bff?style=flat-square)](https://gstreamer.freedesktop.org)
+[![Based on YStreamer](https://img.shields.io/badge/based%20on-YStreamer-3d8bff?style=flat-square)](https://github.com/YLabs-FPV/YStreamer)
 
-[**⬇️ Download**](https://ystreamer.yarosfpv.com/download) &nbsp;·&nbsp;
-[**📖 Documentation**](https://ystreamer.yarosfpv.com/docs) &nbsp;·&nbsp;
-[**🌐 Website**](https://ystreamer.yarosfpv.com)
+[**⬇️ Download**](https://github.com/devilcg/aerorush-cast/releases/latest)
 
 </div>
+
+> **AeroRush Cast is a modified version of [YStreamer](https://github.com/YLabs-FPV/YStreamer)
+> by YarosFPV**, used under the GNU GPL v3. Changes by AERORUSH FPV (2026-12): name and logo,
+> Wi-Fi network `AeroRush-Cast`, hostname `aerorush-cast.local`, and an own update channel
+> (GitHub releases of this repository, signed with the AERORUSH key). Video, outputs and the
+> web interface are YStreamer's work. See [CHANGELOG.md](CHANGELOG.md) and the commit history
+> for every change. Not affiliated with YarosFPV or DJI.
 
 ---
 
@@ -43,7 +47,7 @@ It also changes the **air unit's camera settings** from the browser, shows the
 Tailscale or WireGuard, and **updates itself** with signed releases that roll
 back if a new version doesn't start.
 
-Everything is set up from the web interface at `http://ystreamer.local`. No
+Everything is set up from the web interface at `http://aerorush-cast.local`. No
 terminal needed.
 
 ## See it in action
@@ -91,7 +95,7 @@ _Which camera settings can be changed depends on the air unit (O3, O4, O4 Pro).
 Over an RC-N remote, camera settings and battery haven't been tried yet._
 
 > [!NOTE]
-> YStreamer is an independent project. It is not affiliated with, endorsed by
+> AeroRush Cast (like YStreamer) is an independent project. It is not affiliated with, endorsed by
 > or sponsored by DJI.
 
 ## What you need
@@ -110,16 +114,16 @@ for the details.
 
 **On a blank SD card (recommended):**
 
-1. [Download the image](https://ystreamer.yarosfpv.com/download/ystreamer.img.xz)
+1. [Download the image](https://github.com/devilcg/aerorush-cast/releases/latest) (`aerorush-cast-<version>.img.xz`)
    from the latest release.
 2. Flash it with Raspberry Pi Imager ("Use custom") or balenaEtcher.
-3. Boot the Pi, join the `YStreamer` Wi-Fi network (password `ystreamer`) and
+3. Boot the Pi, join the `AeroRush-Cast` Wi-Fi network (password `ystreamer`) and
    open `http://10.0.0.1`. An HDMI screen shows the details and a QR code too.
 
 **On Raspberry Pi OS Lite (64-bit, Trixie)** that's already set up:
 
 ```sh
-curl -fsSL https://ystreamer.yarosfpv.com/install.sh | sudo sh
+curl -fsSL https://github.com/devilcg/aerorush-cast/releases/latest/download/install.sh | sudo sh
 ```
 
 The script checks the device, shows what it will change and asks before
@@ -157,7 +161,7 @@ and how to submit changes.
 
 | Path                | What's inside                                                       |
 | ------------------- | ------------------------------------------------------------------- |
-| `device/backend/`   | The YStreamer service (Rust, GStreamer): video, outputs, web server |
+| `device/backend/`   | The AeroRush Cast service (YStreamer's, Rust, GStreamer): video, outputs, web server |
 | `device/frontend/`  | The web interface (Svelte), compiled into the backend               |
 | `device/packaging/` | The Debian package, install script and update signing               |
 | `image/`            | The ready-made SD card image (pi-gen)                               |
@@ -187,7 +191,9 @@ and how to submit changes.
 
 ## License
 
-YStreamer is free software, licensed under the **GNU General Public License
-v3.0**. See [`LICENSE`](LICENSE) for the full text.
+AeroRush Cast is free software, licensed under the **GNU General Public License
+v3.0**, like the YStreamer it is built on. See [`LICENSE`](LICENSE) for the full text.
 
-Copyright © 2026 YarosFPV
+Copyright © 2026 YarosFPV (YStreamer)
+Modifications copyright © 2026 AERORUSH FPV. The AERORUSH FPV name and logo
+(`branding/`, `logo.svg`) belong to AERORUSH FPV.

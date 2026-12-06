@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to build a release for (e.g. v0.2.0)
+        description: Tag to build a release for (e.g. v0.1.1); created on this commit if it doesn't exist
         required: true
 
 permissions:
@@ -20,8 +20,28 @@ env:
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
 
 jobs:
+  # AeroRush Cast: "Run workflow" with a new tag (e.g. v0.1.1) creates the tag on the
+  # current commit first, so a release needs no git push of tags
+  tag:
+    name: Tag
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Create the tag if it doesn't exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "$TAG exists"
+          else
+            gh api "repos/${{ github.repository }}/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+            echo "Created $TAG at $GITHUB_SHA"
+          fi
+
   package:
     name: Package
+    needs: tag
     runs-on: ubuntu-24.04-arm
     container: debian:trixie
     outputs:
@@ -149,7 +169,7 @@ jobs:
 
       - name: Check the image
         run: |
-          image="image/deploy/ystreamer-${{ needs.package.outputs.version }}.img.xz"
+          image="image/deploy/aerorush-cast-${{ needs.package.outputs.version }}.img.xz"
           [ -f "$image" ] || { echo "::error::$image is missing; the site's Download button expects that name"; ls -l image/deploy; exit 1; }
           xz --test "$image"
           ls -lh "$image"
@@ -157,7 +177,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: image
-          path: image/deploy/ystreamer-${{ needs.package.outputs.version }}.img.xz
+          path: image/deploy/aerorush-cast-${{ needs.package.outputs.version }}.img.xz
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -200,10 +220,10 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
-          name: YStreamer ${{ env.TAG }}
+          name: AeroRush Cast ${{ env.TAG }}
           body_path: notes.md
           generate_release_notes: true
-          draft: true
+          draft: false
           fail_on_unmatched_files: true
           files: |
             assets/*.deb

@@ -399,7 +399,7 @@ impl Screen {
             r#"<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
 <rect width="100%" height="100%" fill="{BASE}"/>
 <image x="{logo_x}" y="{LOGO_Y}" width="{LOGO_SIZE}" height="{LOGO_SIZE}" href="data:{LOGO_MIME};base64,{logo}"/>
-<text x="{cx}" y="{wordmark_y}" text-anchor="middle" font-family="{SANS}" font-size="92" font-weight="600" letter-spacing="-2" fill="{FG}">YStreamer</text>
+<text x="{cx}" y="{wordmark_y}" text-anchor="middle" font-family="{SANS}" font-size="92" font-weight="600" letter-spacing="-2" fill="{FG}">AeroRush Cast</text>
 <text x="{cx}" y="{STATUS_Y}" text-anchor="middle" font-family="{SANS}" font-size="32" fill="{tone}">{status}</text>
 "#,
             logo_x = cx - LOGO_SIZE / 2,

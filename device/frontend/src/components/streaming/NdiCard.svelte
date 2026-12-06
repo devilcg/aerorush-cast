@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { api, message } from "@/api/client";
-  import { WEBSITE } from "@/lib/links";
+  import { DOCS } from "@/lib/links";
   import type { NdiRuntime, NdiStatus, Settings } from "@/types/settings";
   import { snackbar } from "@/stores/snackbar.svelte";
   import { bytes } from "@/stores/recording.svelte";
@@ -18,7 +18,7 @@
 
   const POLL_MS = 3000;
   const PROGRESS_MS = 1000;
-  const GUIDE = `${WEBSITE}/docs/other-software/ndi-and-omt`;
+  const GUIDE = `${DOCS}/other-software/ndi-and-omt`;
   const NDI = "https://ndi.video/";
 
   let status = $state<NdiStatus | null>(null);
@@ -213,8 +213,8 @@
     <div class="px-4 py-3">
       <p class="text-[12px] text-warn">
         NDI's runtime is NDI's own software under NDI's licence, so it doesn't
-        come with YStreamer. The device can download it from NDI for you; you'll
-        see NDI's licence before anything is installed.
+        come with AeroRush Cast. The device can download it from NDI for you;
+        you'll see NDI's licence before anything is installed.
       </p>
       <div class="mt-3 flex flex-wrap gap-2">
         <button

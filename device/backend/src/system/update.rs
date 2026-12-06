@@ -14,7 +14,10 @@ use crate::settings::SettingsStore;
 const PUBLIC_KEY: &str = include_str!("../../../packaging/update-key.pub");
 /// Ours rather than the host of the day, since devices in the field keep
 /// asking here whatever the releases move to
-const MANIFEST_URL: &str = "https://ystreamer.yarosfpv.com/update/manifest.json";
+// AeroRush Cast: updates come from the devilcg/aerorush-cast GitHub releases, signed with
+// the AERORUSH key in update-key.pub (not YarosFPV's)
+const MANIFEST_URL: &str =
+    "https://github.com/devilcg/aerorush-cast/releases/latest/download/manifest.json";
 /// Points a test at a release served from somewhere else
 const MANIFEST_URL_ENV: &str = "YSTREAMER_UPDATE_URL";
 const MAX_PACKAGE_BYTES: u64 = 64 << 20;

@@ -54,7 +54,7 @@ pub struct WifiApSettings {
 impl Default for WifiApSettings {
     fn default() -> Self {
         Self {
-            ssid: "YStreamer".into(),
+            ssid: "AeroRush-Cast".into(),
             password: "ystreamer".into(),
             channel: 6,
             address: "10.0.0.1".into(),

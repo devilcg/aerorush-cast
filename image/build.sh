@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the SD card image: build.sh [--reuse] [file.deb]
 # Needs Docker. Takes the newest package from `mise run device:deb` unless
-# given one, and leaves ystreamer-<version>.img.xz in image/deploy
+# given one, and leaves aerorush-cast-<version>.img.xz in image/deploy
 #
 # --reuse keeps Raspberry Pi OS as the last build made it and redoes only the
 # YStreamer part: minutes instead of half an hour, but with packages as old
@@ -57,5 +57,5 @@ fi
 
 mkdir -p "$HERE/deploy"
 IMAGE=$(ls -t "$PI_GEN"/deploy/*.img.xz | head -1)
-cp "$IMAGE" "$HERE/deploy/ystreamer-$VERSION.img.xz"
-ls -lh "$HERE/deploy/ystreamer-$VERSION.img.xz"
+cp "$IMAGE" "$HERE/deploy/aerorush-cast-$VERSION.img.xz"
+ls -lh "$HERE/deploy/aerorush-cast-$VERSION.img.xz"

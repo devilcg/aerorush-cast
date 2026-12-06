@@ -1,7 +1,13 @@
 <script lang="ts">
   import Segmented from "@/components/ui/Segmented.svelte";
   import { theme, type Theme } from "@/stores/theme.svelte";
-  import { NEW_ISSUE, SOURCE, WEBSITE, bugReportUrl } from "@/lib/links";
+  import {
+    NEW_ISSUE,
+    SOURCE,
+    UPSTREAM,
+    WEBSITE,
+    bugReportUrl,
+  } from "@/lib/links";
   import { control } from "@/stores/control.svelte";
   import { snackbar } from "@/stores/snackbar.svelte";
   import { copyText } from "@/lib/clipboard";
@@ -72,7 +78,7 @@
     if (info.model) r.push(["Board", info.model]);
     if (info.os) r.push(["System", info.os]);
     if (info.kernel) r.push(["Kernel", info.kernel]);
-    r.push(["YStreamer", info.version]);
+    r.push(["AeroRush Cast", info.version]);
     if (info.serial) r.push(["Serial", info.serial]);
     if (info.uptime_secs !== null)
       r.push(["Uptime", duration(info.uptime_secs)]);
@@ -141,7 +147,7 @@
     if (!info) return NEW_ISSUE;
     const source = settings.saved?.input.mode;
     const lines: [string, string | null | undefined][] = [
-      ["YStreamer", info.version],
+      ["AeroRush Cast", info.version],
       [
         "Installed from",
         isImage === null
@@ -301,7 +307,7 @@
               k,
               v,
               false,
-              k === "YStreamer" ? () => developer.tap() : undefined,
+              k === "AeroRush Cast" ? () => developer.tap() : undefined,
             )}
           {/each}
           {#if power}
@@ -309,6 +315,7 @@
           {/if}
           {@render link("Website", WEBSITE)}
           {@render link("Source code", SOURCE)}
+          {@render link("Based on YStreamer by YarosFPV (GPL-3.0)", UPSTREAM)}
           <div
             class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-2.5"
           >
