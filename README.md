@@ -1,206 +1,190 @@
 <div align="center">
 
+**한국어** · [English](README.en.md)
+
 <img src="branding/aerorush-logo-full.svg" alt="AERORUSH FPV" width="180" />
 
 # AeroRush Cast
 
-**Your FPV feed, on every screen.** &nbsp;·&nbsp; by **AERORUSH FPV** (Cheonan · Asan)
+**드론 고글 영상을 모든 화면으로.** &nbsp;·&nbsp; **AERORUSH FPV** (천안 · 아산)
 
-Raspberry Pi 4 box that takes the live video from your DJI goggles or a USB
-camera and sends it to an HDMI screen, any browser, RTSP/SRT/RTMP/UDP streams
-and recordings - all at once, set up from a web interface.
+DJI 고글이나 USB 카메라의 실시간 영상을 라즈베리파이 4로 받아서
+**TV(HDMI), 브라우저, 생방송(RTSP·SRT·RTMP·UDP), 녹화**로 한 번에 보내는 박스입니다.
+설정은 전부 웹 화면에서 합니다.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-2563eb.svg?style=flat-square)](LICENSE)
 [![Raspberry Pi 4](https://img.shields.io/badge/Raspberry%20Pi-4%20Model%20B-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
 [![Based on YStreamer](https://img.shields.io/badge/based%20on-YStreamer-3d8bff?style=flat-square)](https://github.com/YLabs-FPV/YStreamer)
 
-[**⬇️ Download**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
-[**📘 한국어 설치 가이드**](docs/INSTALL.ko.md) &nbsp;·&nbsp;
-[**🧰 Case (STL)**](hardware/case)
+[**⬇️ 다운로드**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
+[**📘 설치 가이드**](docs/INSTALL.ko.md) &nbsp;·&nbsp;
+[**🧰 케이스 (STL)**](hardware/case)
 
 </div>
 
-> **AeroRush Cast is a modified version of [YStreamer](https://github.com/YLabs-FPV/YStreamer)
-> by YarosFPV**, used under the GNU GPL v3. Changes by AERORUSH FPV (2026-12): name and logo,
-> Wi-Fi network `AeroRush-Cast`, hostname `aerorush-cast.local`, and an own update channel
-> (GitHub releases of this repository, signed with the AERORUSH key). Video, outputs and the
-> web interface are YStreamer's work. See [CHANGELOG.md](CHANGELOG.md) and the commit history
-> for every change. Not affiliated with YarosFPV or DJI.
+> **AeroRush Cast는 YarosFPV의 [YStreamer](https://github.com/YLabs-FPV/YStreamer)를 GNU GPL v3에 따라 수정한 버전입니다.**
+> AERORUSH FPV가 바꾼 것 (2026-12): 이름과 로고, 와이파이 이름 `AeroRush-Cast`, 접속 주소 `aerorush-cast.local`,
+> 자체 업데이트 채널 (이 저장소의 릴리스, AERORUSH 키로 서명), 한국어 설치 가이드, 케이스 STL.
+> 영상 처리, 출력, 웹 화면은 YStreamer의 작업입니다. 모든 변경은 [CHANGELOG.md](CHANGELOG.md)와 커밋 기록에 있습니다.
+> YarosFPV, DJI와 무관합니다.
 
 ---
 
-## What it does
+## 하는 일
 
-Plug your goggles into a Raspberry Pi 4 and everyone else gets to see what you
-see. One USB-C cable in, and every output at the same time:
+고글을 라즈베리파이 4에 꽂으면 내가 보는 화면을 모두가 같이 봅니다. USB-C 케이블 하나로, 모든 출력이 동시에:
 
-- **HDMI** - the feed on a TV, monitor or projector, with your logo on top.
-- **Any browser** - live view on phones and laptops, over WebRTC or WebSocket.
-- **Streams** - an RTSP server, plus SRT, RTMP (YouTube, Twitch, Facebook) and
-  UDP for OBS, VLC, QGroundControl and Mission Planner.
-- **Mixers** - NDI and OMT sources that vMix, OBS and TriCaster find on the
-  local network by themselves.
-- **Recording** - MP4 or MPEG-TS to the SD card or a USB drive, started by hand,
-  automatically when video arrives, or with a physical button.
+- **HDMI** — TV·모니터·프로젝터에 영상을 띄우고, 위에 우리 로고를 얹을 수 있습니다.
+- **브라우저** — 휴대폰·노트북에서 실시간으로 보기 (WebRTC / WebSocket).
+- **송출** — RTSP 서버, SRT, RTMP (유튜브·트위치·페이스북), UDP. OBS, VLC, QGroundControl, Mission Planner에서 받을 수 있습니다.
+- **방송 믹서** — vMix, OBS, TriCaster가 같은 네트워크에서 알아서 찾는 NDI·OMT 소스.
+- **녹화** — MP4 또는 MPEG-TS를 SD카드나 USB 메모리에. 수동, 영상이 들어오면 자동, 또는 버튼으로.
 
-It also changes the **air unit's camera settings** from the browser, shows the
-**goggles' battery and link quality**, passes the goggles' link through to
-**DJI Fly** on an Android phone, offers **remote access** through
-Tailscale or WireGuard, and **updates itself** with signed releases that roll
-back if a new version doesn't start.
+그 밖에 브라우저에서 **에어유닛 카메라 설정** 변경, **고글 배터리와 링크 품질** 표시,
+안드로이드 폰의 **DJI Fly 같이 쓰기**, Tailscale·WireGuard **원격 접속**,
+그리고 새 버전이 안 켜지면 되돌리는 **서명된 자동 업데이트**를 지원합니다.
 
-Everything is set up from the web interface at `http://aerorush-cast.local`. No
-terminal needed.
+모든 설정은 웹 화면 `http://aerorush-cast.local` (또는 `http://10.0.0.1`)에서 합니다. 터미널이 필요 없습니다.
 
-## See it in action
+## 화면
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="site/public/images/docs/ystreamer-ui/dark/watch-page.webp" />
-        <img src="site/public/images/docs/ystreamer-ui/light/watch-page.webp" alt="The Watch page with live video and the camera settings" width="100%" />
-      </picture>
-      <br /><sub><b>Live view and camera settings</b></sub>
+      <img src="branding/hdmi-splash.png" alt="HDMI 시작 화면" width="100%" />
+      <br /><sub><b>HDMI 시작 화면 (고글 연결 전)</b></sub>
     </td>
     <td align="center" width="50%">
-      <img src="site/public/images/docs/ystreamer-ui/default-splash.webp" alt="The HDMI splash screen" width="100%" />
-      <br /><sub><b>On HDMI, before the goggles connect</b></sub>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="site/public/images/docs/ystreamer-ui/dark/watch-page.webp" />
+        <img src="site/public/images/docs/ystreamer-ui/light/watch-page.webp" alt="실시간 영상과 카메라 설정" width="100%" />
+      </picture>
+      <br /><sub><b>실시간 영상과 카메라 설정</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="site/public/images/docs/ystreamer-ui/dark/recordings-card.webp" />
-        <img src="site/public/images/docs/ystreamer-ui/light/recordings-card.webp" alt="Recordings on the device" width="100%" />
+        <img src="site/public/images/docs/ystreamer-ui/light/recordings-card.webp" alt="기기에 저장된 녹화" width="100%" />
       </picture>
-      <br /><sub><b>Recordings</b></sub>
+      <br /><sub><b>녹화 목록</b></sub>
     </td>
     <td align="center" width="50%">
-      <img src="site/public/images/docs/other-software/obs.webp" alt="The feed in OBS over SRT" width="100%" />
-      <br /><sub><b>Into OBS over SRT</b></sub>
+      <img src="site/public/images/docs/other-software/obs.webp" alt="SRT로 OBS에 들어온 영상" width="100%" />
+      <br /><sub><b>SRT로 OBS에 연결</b></sub>
     </td>
   </tr>
 </table>
 
-## Supported inputs
+<sub>웹 화면 캡처는 YStreamer 원본 화면입니다. AeroRush Cast에서는 로고와 이름만 다릅니다.</sub>
 
-| Source                                        | Port  | Video | Camera settings | Battery & link |
-| --------------------------------------------- | :---: | :---: | :-------------: | :------------: |
-| DJI Goggles 2, Integra, Goggles 3, Goggles N3 | USB-C |  ✅   |       ✅        |       ✅       |
-| DJI RC-N2 / RC-N3 remote _(experimental)_     | USB-C |  ✅   |       ❔        |       ❔       |
-| DJI FPV Goggles V1 / V2 _(experimental)_      | USB-A |  ✅   |       ❌        |       ❌       |
-| USB cameras, capture sticks, analog receivers | USB-A |  ✅   |        -        |       -        |
-| RTMP stream from OBS, a phone app or DJI Fly  |  LAN  |  ✅   |        -        |       -        |
+## 지원 영상 소스
 
-_Which camera settings can be changed depends on the air unit (O3, O4, O4 Pro).
-Over an RC-N remote, camera settings and battery haven't been tried yet._
+| 소스 | 포트 | 영상 | 카메라 설정 | 배터리·링크 |
+| --- | :---: | :---: | :---: | :---: |
+| DJI Goggles 2, Integra, Goggles 3, Goggles N3 | USB-C | ✅ | ✅ | ✅ |
+| DJI RC-N2 / RC-N3 조종기 _(실험적)_ | USB-C | ✅ | ❔ | ❔ |
+| DJI FPV Goggles V1 / V2 _(실험적)_ | USB-A | ✅ | ❌ | ❌ |
+| USB 카메라, 캡처보드, 아날로그 수신기 | USB-A | ✅ | - | - |
+| OBS·휴대폰 앱·DJI Fly의 RTMP 스트림 | LAN | ✅ | - | - |
+
+_바꿀 수 있는 카메라 설정은 에어유닛(O3, O4, O4 Pro)에 따라 다릅니다. RC-N 조종기의 카메라 설정과 배터리 표시는 아직 시험되지 않았습니다._
 
 > [!NOTE]
-> AeroRush Cast (like YStreamer) is an independent project. It is not affiliated with, endorsed by
-> or sponsored by DJI.
+> AeroRush Cast는 (YStreamer와 마찬가지로) 독립 프로젝트이며 DJI와 제휴, 보증, 후원 관계가 없습니다.
 
-## What you need
+## 준비물
 
-- **Raspberry Pi 4 Model B** - the only board YStreamer is tested on.
-- **A microSD card**, 16 GB or more.
-- **Power through the GPIO header or a PoE HAT** - the USB-C port is reserved
-  for the goggles while YStreamer is installed.
-- **A USB-C to USB-C data cable** for the goggles, or a USB camera.
+- **라즈베리파이 4 Model B** — 지원되는 유일한 보드입니다. 2GB면 충분합니다.
+- **microSD 카드** 16GB 이상.
+- **GPIO 핀 또는 PoE HAT으로 전원** — USB-C 포트는 고글 전용입니다. 5V 3A 이상.
+- 고글용 **USB-C ↔ USB-C 데이터 케이블**, 또는 USB 카메라.
 
-Wi-Fi runs on 2.4 GHz only, on purpose: 5 GHz is where the goggles' video link
-lives. See [What you need](https://ystreamer.yarosfpv.com/docs/getting-started/requirements)
-for the details.
+와이파이는 일부러 2.4GHz만 씁니다. 5GHz는 고글 영상 링크가 쓰는 대역입니다.
+부품 목록, 전원 배선, 케이스는 [설치 가이드](docs/INSTALL.ko.md)에 있습니다.
 
-## Getting started
+## 시작하기
 
-> 🇰🇷 **한국어 설치 가이드: [docs/INSTALL.ko.md](docs/INSTALL.ko.md)** — 부품, GPIO 전원 배선, 케이스 STL, SD카드 굽기, 첫 접속, 고글 연결, 문제 해결.
+> 📘 **자세한 내용은 [한국어 설치 가이드](docs/INSTALL.ko.md)** — 부품, GPIO 전원 배선, 케이스 STL, SD카드 굽기, 첫 접속, 고글 연결, 문제 해결.
 
-**On a blank SD card (recommended):**
+**빈 SD카드에 설치 (추천):**
 
-1. [Download the image](https://github.com/devilcg/aerorush-cast/releases/latest) (`aerorush-cast-<version>.img.xz`)
-   from the latest release.
-2. Flash it with Raspberry Pi Imager ("Use custom") or balenaEtcher.
-3. Boot the Pi, join the `AeroRush-Cast` Wi-Fi network (password `ystreamer`) and
-   open `http://10.0.0.1`. An HDMI screen shows the details and a QR code too.
+1. [최신 릴리스](https://github.com/devilcg/aerorush-cast/releases/latest)에서 `aerorush-cast-<버전>.img.xz` 를 받습니다.
+2. Raspberry Pi Imager ("Use custom") 또는 balenaEtcher로 SD카드에 굽습니다.
+3. 파이를 켜고 와이파이 **`AeroRush-Cast`** (비밀번호 `ystreamer`)에 접속한 뒤 `http://10.0.0.1` 을 엽니다. HDMI 화면에도 접속 정보와 QR코드가 나옵니다.
 
-**On Raspberry Pi OS Lite (64-bit, Trixie)** that's already set up:
+**이미 설치된 Raspberry Pi OS Lite (64-bit, Trixie)에:**
 
 ```sh
 curl -fsSL https://github.com/devilcg/aerorush-cast/releases/latest/download/install.sh | sudo sh
 ```
 
-The script checks the device, shows what it will change and asks before
-installing.
+스크립트가 기기를 확인하고, 바꿀 내용을 보여 준 뒤 물어보고 설치합니다.
 
-See the [full documentation](https://ystreamer.yarosfpv.com/docs) for the first
-boot, every output, guides for OBS, VLC and ground stations, and common issues.
+출력별 자세한 설정(OBS, VLC, 지상국 등)은 동작이 같은 [YStreamer 문서](https://ystreamer.yarosfpv.com/docs)(영어)를 참고하세요.
 
-## Building from source
+## 소스에서 빌드하기
 
-Tasks run through [mise](https://mise.jdx.dev), which also installs the
-toolchains (Rust, Node, pnpm):
+작업은 [mise](https://mise.jdx.dev)로 실행합니다. mise가 Rust, Node, pnpm도 설치합니다.
 
 ```sh
-# The web interface and the backend, for development
+# 개발용 웹 화면과 백엔드
 mise run frontend:dev
-mise run backend:run        # as root: the hardware and port 80 need it
+mise run backend:run        # root 권한 필요 (하드웨어, 80번 포트)
 
-# Checks
+# 검사
 mise run lint
 mise run backend:test
 
-# What ships
-mise run device:package     # build and sign the .deb
-mise run image:full         # .deb plus the SD card image (needs Docker)
+# 배포물
+mise run device:package     # .deb 빌드와 서명
+mise run image:full         # .deb + SD카드 이미지 (Docker 필요)
 ```
 
-On Debian or Raspberry Pi OS, `mise run backend:deps` installs the GStreamer
-headers the backend builds against, and the plugins and FFmpeg it runs with. `mise tasks` lists everything else.
+Debian이나 Raspberry Pi OS에서는 `mise run backend:deps` 가 백엔드 빌드에 필요한 GStreamer 헤더와 실행에 필요한 플러그인·FFmpeg를 설치합니다. 전체 작업 목록은 `mise tasks`.
 
-Planning to contribute? See [CONTRIBUTING.md](CONTRIBUTING.md) for the dev setup
-and how to submit changes.
+**릴리스:** GitHub **Actions → Release → Run workflow** 에 새 태그(예: `v0.1.2`)를 넣으면 태그 생성, 빌드, AERORUSH 키 서명, SD카드 이미지까지 만들어 릴리스에 올립니다. 버전은 `device/backend/Cargo.toml` 과 `CHANGELOG.md` 에 먼저 올려 두세요. 서명 키는 저장소 시크릿 `UPDATE_SIGNING_KEY` 에 있습니다.
 
-## Repository layout
+## 저장소 구성
 
-| Path                | What's inside                                                       |
-| ------------------- | ------------------------------------------------------------------- |
-| `docs/INSTALL.ko.md` | Korean install guide (AeroRush Cast) |
-| `hardware/case/`    | 3D-printable Pi 4 case with a panel USB-C power socket (STL + OpenSCAD) |
-| `branding/`         | AERORUSH FPV logo and HDMI splash preview |
-| `device/backend/`   | The AeroRush Cast service (YStreamer's, Rust, GStreamer): video, outputs, web server |
-| `device/frontend/`  | The web interface (Svelte), compiled into the backend               |
-| `device/packaging/` | The Debian package, install script and update signing               |
-| `image/`            | The ready-made SD card image (pi-gen)                               |
-| `site/`             | The website and documentation (Astro)                               |
+| 경로 | 내용 |
+| --- | --- |
+| `docs/INSTALL.ko.md` | 한국어 설치 가이드 |
+| `hardware/case/` | 판넬 USB-C 전원 소켓을 단 파이 4 케이스 (STL + OpenSCAD) |
+| `branding/` | AERORUSH FPV 로고, HDMI 시작 화면 미리보기 |
+| `device/backend/` | AeroRush Cast 서비스 (YStreamer, Rust·GStreamer): 영상, 출력, 웹 서버 |
+| `device/frontend/` | 웹 화면 (Svelte), 백엔드에 포함되어 빌드 |
+| `device/packaging/` | Debian 패키지, 설치 스크립트, 업데이트 서명 |
+| `image/` | SD카드 이미지 빌드 (pi-gen) |
+| `site/` | YStreamer 원본 웹사이트와 문서 (Astro) |
 
-## Acknowledgements
+## 감사의 말
 
-**Inspiration**
+**AeroRush Cast의 바탕**
 
-- [**CosmoStreamer**](https://cosmostreamer.com): the commercial streaming box that inspired YStreamer.
-- [**SquirrelCast**](https://xnuclearsquirrel.github.io/SquirrelCast-Public): a paid Android app that does something similar, and the push to start this project.
+- [**YStreamer**](https://github.com/YLabs-FPV/YStreamer) by YarosFPV — 이 프로젝트의 모든 기능.
 
-**DJI protocol documentation**
+**YStreamer에 영감을 준 것**
 
-- [**samuelsadok/dji_protocol**](https://github.com/samuelsadok/dji_protocol): documentation of the DJI DUML protocol.
-- [**wllm-rbnt/third-eye**](https://github.com/wllm-rbnt/third-eye): detailed documentation of the Goggles 3 USB link.
+- [**CosmoStreamer**](https://cosmostreamer.com): YStreamer에 영감을 준 상용 송출 박스.
+- [**SquirrelCast**](https://xnuclearsquirrel.github.io/SquirrelCast-Public): 비슷한 일을 하는 유료 안드로이드 앱.
 
-**Built with**
+**DJI 프로토콜 문서**
 
-- [**GStreamer**](https://gstreamer.freedesktop.org) and its [Rust bindings](https://gitlab.freedesktop.org/gstreamer/gstreamer-rs): the video handling.
-- [**FFmpeg**](https://ffmpeg.org), Raspberry Pi's build: converting H.265 to H.264 in hardware.
-- [**webrtc-rs**](https://github.com/webrtc-rs/webrtc): the low-latency browser view.
-- [**Tokio**](https://tokio.rs) and [**Axum**](https://github.com/tokio-rs/axum): the web server.
-- [**Svelte**](https://svelte.dev), [**Tailwind CSS**](https://tailwindcss.com) and [**Lucide**](https://lucide.dev): the web interface.
-- [**xterm.js**](https://xtermjs.org): the in-browser terminal.
-- [**pi-gen**](https://github.com/RPi-Distro/pi-gen): building the SD card image on Raspberry Pi OS.
+- [**samuelsadok/dji_protocol**](https://github.com/samuelsadok/dji_protocol): DJI DUML 프로토콜 문서.
+- [**wllm-rbnt/third-eye**](https://github.com/wllm-rbnt/third-eye): Goggles 3 USB 링크 상세 문서.
 
-## License
+**사용한 기술**
 
-AeroRush Cast is free software, licensed under the **GNU General Public License
-v3.0**, like the YStreamer it is built on. See [`LICENSE`](LICENSE) for the full text.
+[GStreamer](https://gstreamer.freedesktop.org)와 [Rust 바인딩](https://gitlab.freedesktop.org/gstreamer/gstreamer-rs) (영상 처리),
+[FFmpeg](https://ffmpeg.org) (하드웨어 H.265→H.264 변환), [webrtc-rs](https://github.com/webrtc-rs/webrtc) (저지연 브라우저 보기),
+[Tokio](https://tokio.rs)·[Axum](https://github.com/tokio-rs/axum) (웹 서버), [Svelte](https://svelte.dev)·[Tailwind CSS](https://tailwindcss.com)·[Lucide](https://lucide.dev) (웹 화면),
+[xterm.js](https://xtermjs.org) (브라우저 터미널), [pi-gen](https://github.com/RPi-Distro/pi-gen) (SD카드 이미지).
+
+## 라이선스
+
+AeroRush Cast는 바탕이 된 YStreamer와 같이 **GNU General Public License v3.0** 자유 소프트웨어입니다. 전문은 [`LICENSE`](LICENSE)를 보세요.
 
 Copyright © 2026 YarosFPV (YStreamer)
-Modifications copyright © 2026 AERORUSH FPV. The AERORUSH FPV name and logo
-(`branding/`, `logo.svg`) belong to AERORUSH FPV.
+수정 부분 Copyright © 2026 AERORUSH FPV. AERORUSH FPV 이름과 로고(`branding/`, `logo.svg`)는 AERORUSH FPV의 것입니다.
