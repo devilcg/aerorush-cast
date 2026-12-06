@@ -18,17 +18,41 @@ DJI 고글이나 USB 카메라의 실시간 영상을 라즈베리파이 4로 �
 
 [**⬇️ 다운로드**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
 [**📘 설치 가이드**](docs/INSTALL.ko.md) &nbsp;·&nbsp;
-[**🧰 케이스 (STL)**](hardware/case)
+[**🧰 케이스 (STL)**](hardware/case) &nbsp;·&nbsp;
+[**🏁 대회·교육 기능**](docs/RACE.ko.md)
 
 </div>
 
 > **AeroRush Cast는 YarosFPV의 [YStreamer](https://github.com/YLabs-FPV/YStreamer)를 GNU GPL v3에 따라 수정한 버전입니다.**
 > AERORUSH FPV가 바꾼 것 (2026-12): 이름과 로고, 와이파이 이름 `AeroRush-Cast`, 접속 주소 `aerorush-cast.local`,
-> 자체 업데이트 채널 (이 저장소의 릴리스, AERORUSH 키로 서명), 한국어 설치 가이드, 케이스 STL.
+> 자체 업데이트 채널 (이 저장소의 릴리스, AERORUSH 키로 서명), 한국어 화면·설치 가이드, 케이스 STL,
+> 그리고 대회·교육 기능 (영상 위 글자, RotorHazard, 리플레이, QR 다운로드, 멀티뷰).
 > 영상 처리, 출력, 웹 화면은 YStreamer의 작업입니다. 모든 변경은 [CHANGELOG.md](CHANGELOG.md)와 커밋 기록에 있습니다.
 > YarosFPV, DJI와 무관합니다.
 
 ---
+
+## 🆕 새 기능 — 대회·교육용 (v0.2.0)
+
+FPV 대회와 드론 수업에 맞춘 기능입니다. 웹 화면 왼쪽 메뉴 **대회·교육**에 모여 있어요.
+
+| 기능 | 설명 |
+| --- | --- |
+| 🏷️ **영상 위 글자** | 파일럿 이름·레이스 시계·랩을 영상에 직접 그려 넣어 TV·생방송·녹화 파일에 모두 남습니다 (한글 지원) |
+| ⏱️ **RotorHazard 연동** | 랩 타이머에 연결해 레이스 시계, 랩 기록, 히트의 파일럿 이름을 자동으로 받아옵니다. 박스마다 좌석만 고르면 끝 |
+| ⏪ **인스턴트 리플레이** | 방금 지나간 30초(10–60초)를 버튼 하나로 TV·생방송에 다시 보여주거나 클립으로 저장 |
+| 🎓 **학생별 녹화 + QR** | 녹화 파일 이름에 학생 이름이 들어가고, 녹화가 끝나면 TV에 QR이 떠서 학생이 휴대폰으로 바로 내려받습니다 |
+| 🖥️ **멀티뷰** | 박스 여러 대(최대 4대)의 영상을 한 화면에 2×2로 |
+| 📡 **텔레메트리 수집** | 고도·속도 해석을 위한 연구 도구 (개발자 모드) |
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/race-overlay.png" alt="파일럿 이름, 레이스 시계, 랩이 들어간 녹화 영상" width="100%" /><br /><sub><b>녹화 파일에 그대로 남는 이름·시계·랩</b></sub></td>
+    <td width="50%"><img src="docs/images/race-page.png" alt="대회·교육 화면" width="100%" /><br /><sub><b>대회·교육 화면: 파일럿, 시계, 리플레이, 다운로드 QR</b></sub></td>
+  </tr>
+</table>
+
+👉 **사용법:** [docs/RACE.ko.md](docs/RACE.ko.md) &nbsp;·&nbsp; 바뀐 점: [CHANGELOG.md](CHANGELOG.md)
 
 ## 하는 일
 
@@ -39,16 +63,6 @@ DJI 고글이나 USB 카메라의 실시간 영상을 라즈베리파이 4로 �
 - **송출** — RTSP 서버, SRT, RTMP (유튜브·트위치·페이스북), UDP. OBS, VLC, QGroundControl, Mission Planner에서 받을 수 있습니다.
 - **방송 믹서** — vMix, OBS, TriCaster가 같은 네트워크에서 알아서 찾는 NDI·OMT 소스.
 - **녹화** — MP4 또는 MPEG-TS를 SD카드나 USB 메모리에. 수동, 영상이 들어오면 자동, 또는 버튼으로.
-
-**대회·교육용 기능** (0.2.0):
-
-- **영상 위 글자** — 파일럿 이름·레이스 시계·랩을 영상에 그려 넣어 송출·녹화에도 남습니다.
-- **RotorHazard 연동** — 랩 타이머의 레이스 시계와 랩 기록, 히트의 파일럿을 자동으로.
-- **인스턴트 리플레이** — 방금 30초를 바로 다시 보여주거나 클립으로 저장.
-- **학생별 녹화 + QR** — 파일 이름에 학생 이름, 녹화가 끝나면 TV에 뜬 QR로 학생이 바로 내려받기.
-- **멀티뷰** — 박스 여러 대를 한 화면에 2×2로.
-
-사용법: [docs/RACE.ko.md](docs/RACE.ko.md)
 
 그 밖에 브라우저에서 **에어유닛 카메라 설정** 변경, **고글 배터리와 링크 품질** 표시,
 안드로이드 폰의 **DJI Fly 같이 쓰기**, Tailscale·WireGuard **원격 접속**,

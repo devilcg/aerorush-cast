@@ -31,6 +31,19 @@ and recordings - all at once, set up from a web interface.
 
 ---
 
+## 🆕 New: race & classroom tools (v0.2.0)
+
+- 🏷️ **Text on the video** — pilot name, race clock and laps drawn into the picture, so TV, live streams and recordings all carry them
+- ⏱️ **RotorHazard** — race clock, laps and the heat's pilot from a RotorHazard timer; pick a seat per box
+- ⏪ **Instant replay** — show the last 10–60 s again on every output, or save it as a clip
+- 🎓 **Per-student recordings + QR** — files named after the pilot; a download QR code on the TV after each recording
+- 🖥️ **Multiview** — up to four boxes side by side
+- 📡 **Telemetry capture** — a research tool for decoding altitude and speed (developer mode)
+
+<img src="docs/images/race-overlay.png" alt="Pilot name, race clock and laps in a recording" width="60%" />
+
+Guide (Korean): [docs/RACE.ko.md](docs/RACE.ko.md) · [CHANGELOG.md](CHANGELOG.md)
+
 ## What it does
 
 Plug your goggles into a Raspberry Pi 4 and everyone else gets to see what you
@@ -44,12 +57,6 @@ see. One USB-C cable in, and every output at the same time:
   local network by themselves.
 - **Recording** - MP4 or MPEG-TS to the SD card or a USB drive, started by hand,
   automatically when video arrives, or with a physical button.
-
-**Race and classroom tools** (0.2.0): the pilot's name, race clock and laps drawn into the
-video (streams and recordings too), laps and race clock from a **RotorHazard** timer, an
-**instant replay** of the last seconds, recordings named after each student with a
-**download QR code** on the TV afterwards, and a 2×2 **multiview** of several boxes.
-See [docs/RACE.ko.md](docs/RACE.ko.md).
 
 It also changes the **air unit's camera settings** from the browser, shows the
 **goggles' battery and link quality**, passes the goggles' link through to
