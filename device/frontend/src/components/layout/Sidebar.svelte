@@ -11,6 +11,8 @@
   import SignalBars from "@/components/ui/SignalBars.svelte";
   import Brand from "@/components/ui/Brand.svelte";
   import Lock from "@lucide/svelte/icons/lock";
+  import Languages from "@lucide/svelte/icons/languages";
+  import { getLang, setLang, type Lang } from "@/lib/i18n";
   import LogOut from "@lucide/svelte/icons/log-out";
   import LogIn from "@lucide/svelte/icons/log-in";
   import CircleArrowUp from "@lucide/svelte/icons/circle-arrow-up";
@@ -92,6 +94,12 @@
     }
   });
 
+  let lang = $state<Lang>(getLang());
+  function toggleLang() {
+    lang = lang === "ko" ? "en" : "ko";
+    setLang(lang);
+  }
+
   async function logout() {
     try {
       await auth.logout();
@@ -141,6 +149,18 @@
       </a>
     </div>
   {/if}
+
+  <!-- AeroRush Cast: interface language -->
+  <div class="px-3 pb-2" data-no-i18n>
+    <button
+      type="button"
+      onclick={toggleLang}
+      class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:bg-surface-2/60 hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+    >
+      <Languages class="h-4 w-4 shrink-0" aria-hidden="true" />
+      {lang === "ko" ? "English" : "한국어"}
+    </button>
+  </div>
 
   {#if auth.enabled && auth.admin}
     <div class="px-3 pb-2">

@@ -243,3 +243,26 @@ mod network_source {
         assert!(s.validate("OMT").unwrap_err().starts_with("OMT"));
     }
 }
+
+#[test]
+fn korean_platform_presets_are_valid_rtmp_urls() {
+    for (url, want) in [
+        (
+            "rtmp://global-rtmp.lip2.navercorp.com:8080/relay",
+            "rtmp://global-rtmp.lip2.navercorp.com:8080/relay/live-key-123",
+        ),
+        (
+            "rtmp://stream.soop.live/app/",
+            "rtmp://stream.soop.live/app/live-key-123",
+        ),
+    ] {
+        let rtmp = RtmpSettings {
+            enabled: true,
+            url: url.into(),
+            key: "live-key-123".into(),
+            silent_audio: true,
+        };
+        assert_eq!(rtmp.validate(), Ok(()), "{url}");
+        assert_eq!(rtmp.location(), want);
+    }
+}

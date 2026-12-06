@@ -18,6 +18,12 @@
     { label: "YouTube", value: "rtmp://a.rtmp.youtube.com/live2" },
     { label: "Twitch", value: "rtmp://live.twitch.tv/app" },
     { label: "Facebook", value: "rtmps://live-api-s.facebook.com:443/rtmp/" },
+    // AeroRush Cast: Korean platforms, ingest URLs as in OBS's service list
+    {
+      label: "CHZZK",
+      value: "rtmp://global-rtmp.lip2.navercorp.com:8080/relay",
+    },
+    { label: "SOOP", value: "rtmp://stream.soop.live/app/" },
     { label: "Custom server", value: "" },
   ];
 
