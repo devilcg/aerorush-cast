@@ -18,6 +18,7 @@ DJI 고글이나 USB 카메라의 실시간 영상을 라즈베리파이 4로 �
 [![Based on YStreamer](https://img.shields.io/badge/based%20on-YStreamer-3d8bff?style=flat-square)](https://github.com/YLabs-FPV/YStreamer)
 
 [**⬇️ 다운로드**](https://github.com/devilcg/aerorush-cast/releases/latest) &nbsp;·&nbsp;
+[**📖 사용 설명서**](docs/MANUAL.ko.md) &nbsp;·&nbsp;
 [**📘 설치 가이드**](docs/INSTALL.ko.md) &nbsp;·&nbsp;
 [**🧰 케이스 (STL)**](hardware/case) &nbsp;·&nbsp;
 [**🏁 대회·교육 기능**](docs/RACE.ko.md)
